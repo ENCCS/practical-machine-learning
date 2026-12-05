@@ -1,0 +1,345 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction to Machine Learning &mdash; Practical Machine Learning  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_lesson.css?v=e9df6548" />
+      <link rel="stylesheet" type="text/css" href="../../_static/term_role_formatting.css?v=4194e21c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_rtd_theme_ext_color_contrast.css?v=01954304" />
+      <link rel="stylesheet" type="text/css" href="../../_static/overrides.css?v=c88db32d" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=187304be"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=35a8b989"></script>
+      <script src="../../_static/minipres.js?v=a0d29692"></script>
+      <script>let toggleHintShow = 'Click to show';</script>
+      <script>let toggleHintHide = 'Click to hide';</script>
+      <script>let toggleOpenOnPrint = 'true';</script>
+      <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+      <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex/" />
+    <link rel="search" title="Search" href="../../search/" />
+    <link rel="next" title="Fundamentals of Machine Learning" href="../../02-fundamentals-of-ML/" />
+    <link rel="prev" title="Setting Up Programming Environment" href="../../00-software-setup/" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../" class="icon icon-home">
+            Practical Machine Learning
+              <img src="../../_static/ENCCS.jpg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search/" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Software setup</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../00-software-setup/">Setting Up Programming Environment</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Lesson episodes</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Introduction to Machine Learning</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#what-is-machine-learning">What is Machine Learning?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#why-does-machine-learning-matter">Why Does Machine Learning Matter?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#relation-with-artificial-intelligence-and-deep-learning">Relation with Artificial Intelligence and Deep Learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#machine-learning-in-a-bigger-picture">Machine Learning in a Bigger Picture</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ai-through-the-decades-booms-and-winters">AI through the decades: Booms and winters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#is-another-ai-winter-coming-are-we-in-an-ai-bubble">Is another AI winter coming? Are we in an AI bubble?</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#machine-learning-applications">Machine Learning Applications</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#problems-can-be-solve-with-ml">Problems can be solve with ML</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#problems-can-t-be-solve-with-ml">Problems can’t be solve with ML</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../02-fundamentals-of-ML/">Fundamentals of Machine Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../03-scientific-data-for-ML/">Scientific Data for Machine Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../04-data-preparation-for-ML/">Data Preparation for Machine Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../05-supervised-ML-classification/">Supervised Learning (I): Classification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../06-supervised-ML-regression/">Supervised Learning (II): Regression</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../07-unsupervised-ML-clustering/">Unsupervised Learning (I): Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../08-unsupervised-ML-dimensionality-reduction/">Unsupervised Learning (II): Dimensionality Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../09-unsupervised-ML-anomaly-detection/">Unsupervised Learning (II): Anomaly Detection</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-reference/">Quick Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guide/">Instructor’s guide</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://enccs.se/lessons/">All lessons</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://enccs.se/">ENCCS</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../">Practical Machine Learning</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Introduction to Machine Learning</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/ENCCS/practical-machine-learning/blob/main/content/episodes/01-intro-to-ML.md" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="introduction-to-machine-learning">
+<h1>Introduction to Machine Learning<a class="headerlink" href="#introduction-to-machine-learning" title="Link to this heading"></a></h1>
+<p>Nowadays, you might hear people talking about buzzwords such as Artificial Intelligence (AI), Deep Learning (DL), and Machine Learning (ML), etc. But what do these terms actually mean? Are they describing the same thing, or are there differences between them? How are they connected, and what is the relationship between them?</p>
+<p>In this episode, we will explore what machine learning is and why it has become so popular in recent years. We will clarify the relationships between AI, ML, and DL, and discuss how ML fits into the broader picture of AI. We will also take a look at the history of AI, including its three major waves of growth and two AI winters, before concluding with representative applications of machine learning across different domains.</p>
+<div class="admonition-objectives objectives admonition" id="objectives-0">
+<p class="admonition-title">Objectives</p>
+<ul class="simple">
+<li><p>Provide a general overview of machine learning.</p></li>
+<li><p>Explain the relationship between artificial intelligence, machine learning, and deep learning.</p></li>
+<li><p>Introduce the history of AI, highlighting its major booms and AI winters.</p></li>
+<li><p>Explore representative real-world applications of machine learning across different domains.</p></li>
+</ul>
+</div>
+<div class="admonition-instructor-note instructor-note admonition" id="instructor-note-0">
+<p class="admonition-title">Instructor note</p>
+<ul class="simple">
+<li><p>15 min teaching</p></li>
+<li><p>0 min exercising</p></li>
+</ul>
+</div>
+<section id="what-is-machine-learning">
+<h2>What is Machine Learning?<a class="headerlink" href="#what-is-machine-learning" title="Link to this heading"></a></h2>
+<p>ML is a field of computer science that studies algorithms and techniques enabling computers to learn patterns from data and make predictions or decisions <strong>without being explicitly programmed</strong>. It automates solutions to complex problems that are difficult to solve using conventional programming methods.</p>
+<ul class="simple">
+<li><p>In <strong>conventional programming</strong>, the programmer explicitly codes the logic (rules) to transform inputs (data) into outputs (answers), making it suitable for well-defined, rule-based tasks.</p></li>
+<li><p>In <strong>machine learning</strong>, the system learns the logic (rules) from data and answers, making it ideal for complex, pattern-based tasks where explicit rules are hard to define. - The choice between them depends on the problem, data availability, and complexity.</p></li>
+</ul>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../_images/classic-programming-vs-ML.jpg"><img alt="../../_images/classic-programming-vs-ML.jpg" src="../../_images/classic-programming-vs-ML.jpg" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><em>Figure: Classic programming vs. machine learning. <a class="reference external" href="https://twimlai.com/resources/kubernetes-for-mlops/">Source</a></em>.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="why-does-machine-learning-matter">
+<h2>Why Does Machine Learning Matter?<a class="headerlink" href="#why-does-machine-learning-matter" title="Link to this heading"></a></h2>
+<p>Why should we use ML, and why should we care about AI? In today’s world, we generate <strong>enormous amounts of data</strong> through scientific experiments, industrial processes, digital services, and everyday activities.
+However, collecting data is only the first step; the real value lies in our ability to <strong>extract useful information and knowledge from data</strong>.</p>
+<p>Traditional programming approaches rely on explicitly defined rules and instructions, which can be difficult to develop when dealing with complex problems or large and diverse datasets.
+Machine learning offers a different approach: <strong>instead of programming every rule, we allow computers to learn patterns and relationships from data, enabling them to make predictions, identify trends, and support decision-making</strong>.
+This makes ML a powerful tool for solving problems that would otherwise be difficult, time-consuming, or even impossible to address using conventional approaches.</p>
+<p>More broadly, AI is changing the way we conduct research, develop technologies, and interact with the world.
+It is creating new opportunities across many domains, from accelerating scientific discovery and improving healthcare to optimizing industrial processes and enabling more intelligent services.
+At the same time, AI is not a magic solution to every problem.
+Its results depend on the quality of data, the methods being used, and how carefully the systems are designed and evaluated.
+Understanding AI and ML is therefore important not only for those who develop these technologies but also for those who use them.
+By understanding their capabilities, limitations, and potential risks, we can make better decisions about when and how to use them effectively and responsibly.</p>
+</section>
+<section id="relation-with-artificial-intelligence-and-deep-learning">
+<h2>Relation with Artificial Intelligence and Deep Learning<a class="headerlink" href="#relation-with-artificial-intelligence-and-deep-learning" title="Link to this heading"></a></h2>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../../_images/relationship-AI-ML-DL.png"><img alt="../../_images/relationship-AI-ML-DL.png" src="../../_images/relationship-AI-ML-DL.png" style="width: 60%;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><em>Figure: The relationship between artificial intelligence, machine learning, and deep learning. <a class="reference external" href="https://carpentries-lab.github.io/deep-learning-intro/">Source</a>.</em></span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>AI is the broadest field, encompassing any technique that enables computers to mimic human intelligence, such as reasoning, problem-solving, perception, and decision-making.
+AI includes a wide range of approaches, from rule-based systems (like expert systems) to modern data-driven methods. It aims to create systems that can perform tasks that typically require human intelligence, such as playing chess, recognizing images, or understanding language.</p>
+<p>ML is a subset of AI that focuses on algorithms and models that learn patterns from data to make predictions or decisions <strong>without being explicitly programmed</strong>.
+ML is one of the primary ways to achieve AI. It enables systems to improve performance over time by learning from experience (data) rather than relying solely on hardcoded rules. ML includes various techniques like supervised learning (<em>e.g.</em>, regression, classification), unsupervised learning (<em>e.g.</em>, clustering, dimensionality reduction), and reinforcement learning.</p>
+<p>DL is a specialized subset of ML, and it leverages artificial neural networks inspired by the human brain to tackle tasks like image recognition, speech processing, and natural language understanding. DL excels in handling unstructured data (<em>e.g.</em>, images, audio, text) and requires significant computational power and large datasets for training.</p>
+</section>
+<section id="machine-learning-in-a-bigger-picture">
+<h2>Machine Learning in a Bigger Picture<a class="headerlink" href="#machine-learning-in-a-bigger-picture" title="Link to this heading"></a></h2>
+<section id="ai-through-the-decades-booms-and-winters">
+<h3>AI through the decades: Booms and winters<a class="headerlink" href="#ai-through-the-decades-booms-and-winters" title="Link to this heading"></a></h3>
+<p>The history of AI is often described as a sequence of <strong>three major booms</strong>, separated by two periods known as <strong>AI winters</strong>. These periods reflect how expectations, technological capabilities, research progress, and available funding have evolved over time.
+Looking at this history helps us understand that today’s AI revolution did not happen overnight; it is the result of decades of research, successes, failures, and technological breakthroughs.</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../../_images/three-booms-two-winters-of-ai.jpg"><img alt="../../_images/three-booms-two-winters-of-ai.jpg" src="../../_images/three-booms-two-winters-of-ai.jpg" style="width: 95%;" />
+</a>
+</figure>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Period</p></th>
+<th class="head text-center"><p>Main reasons / drivers</p></th>
+<th class="head text-center"><p>Key achievements</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Beginning of AI <br> (1940s–1950s)</p></td>
+<td class="text-center"><p>Early interest in whether machines could <br> simulate human intelligence</p></td>
+<td class="text-center"><p>Artificial neuron model (1943), <br> Turing Test (1950), <br> Dartmouth Conference (1956), <br> Perceptron (1957)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>First AI boom <br> (1950s–1970s)</p></td>
+<td class="text-center"><p>Optimism about symbolic reasoning, <br>problem-solving, and <br>government research funding</p></td>
+<td class="text-center"><p>Logic Theorist, <br> General Problem Solver, <br> search algorithms, <br> early NLP</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>First AI winter <br> (1970s–early 1980s)</p></td>
+<td class="text-center"><p>Limited computing power, unrealistic <br> expectations, and difficulties handling <br> real-world complexity</p></td>
+<td class="text-center"><p>Reduced funding and <br> research interest</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Second AI boom <br> (~1980s)</p></td>
+<td class="text-center"><p>Growing commercial interest and <br> demand for knowledge-based systems</p></td>
+<td class="text-center"><p>Expert systems, backpropagation, <br> multilayer neural networks, <br> Hopfield networks</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Second AI winter <br> (late 1980s–1990s)</p></td>
+<td class="text-center"><p>Expert systems were expensive, <br> difficult to maintain, and hard to scale</p></td>
+<td class="text-center"><p>Reduced investment, <br> while statistical ML and <br> probabilistic methods <br> continued developing</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Third AI boom <br> (2010s–present)</p></td>
+<td class="text-center"><p>Big data, powerful GPUs,<br>improved algorithms, <br>increased computing resources</p></td>
+<td class="text-center"><p>AlexNet (2012), CNNs, <br>Transformers (2017), LLMs, <br> generative AI, and multimodal AI</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="is-another-ai-winter-coming-are-we-in-an-ai-bubble">
+<h3>Is another AI winter coming? Are we in an AI bubble?<a class="headerlink" href="#is-another-ai-winter-coming-are-we-in-an-ai-bubble" title="Link to this heading"></a></h3>
+<p>Given the history of AI, with three major waves of enthusiasm and two AI winters, an important question arises: are we heading toward another AI bubble, or even a third AI winter? Today, AI is attracting enormous investment, and expectations around generative AI, large language models, and autonomous AI agents are growing rapidly. However, despite impressive achievements, challenges remain, including high computational costs, energy consumption, data limitations, reliability issues, and uncertainty about the long-term economic returns of AI investments. Some people believe that expectations are growing faster than the technology’s actual capabilities and practical value, raising concerns about a potential AI bubble.</p>
+<p>On the other hand, today’s AI landscape is fundamentally different from previous AI booms. AI technologies are already being widely adopted in scientific research, industry, healthcare, education, and everyday applications. Rather than simply asking whether another AI winter is coming, we should consider how AI will evolve, which applications will deliver sustainable value, and what limitations still need to be overcome. Whether we are experiencing an AI bubble or the beginning of a lasting technological transformation remains an open question. One lesson from history is clear: technological progress does not always follow the expectations or hype surrounding it.</p>
+<div class="dropdown callout admonition" id="callout-0">
+<p class="admonition-title">Take-home messages: A brief history of AI</p>
+<ul class="simple">
+<li><p><strong>AI is not new</strong>: The field has been around since the 1950s, with decades of research behind today’s breakthroughs.</p></li>
+<li><p><strong>Progress comes in waves</strong>: AI development has experienced three major booms and two AI winters, reflecting changing expectations, capabilities, and investment.</p></li>
+<li><p><strong>No single breakthrough made AI possible</strong>: Progress has relied on advances in algorithms, computing power, data availability, and hardware.</p></li>
+<li><p><strong>Different approaches have shaped AI</strong>: From symbolic reasoning and expert systems to statistical machine learning, deep learning, and generative AI.</p></li>
+<li><p><strong>Today’s AI boom is built on the past</strong>: Modern technologies such as LLMs and multimodal models are the result of decades of accumulated research and technological advances.</p></li>
+<li><p><strong>Hype and reality are not always the same</strong>: AI has enormous potential, but understanding its limitations and focusing on real-world value is essential.</p></li>
+</ul>
+</div>
+</section>
+</section>
+<section id="machine-learning-applications">
+<h2>Machine Learning Applications<a class="headerlink" href="#machine-learning-applications" title="Link to this heading"></a></h2>
+<section id="problems-can-be-solve-with-ml">
+<h3>Problems can be solve with ML<a class="headerlink" href="#problems-can-be-solve-with-ml" title="Link to this heading"></a></h3>
+<p>ML is used across a wide range of industries and real-world problems in healthcare, finance, computer vision (CV), natural language processing (NLP), manufacturing industry, and cybersecurity.
+Below are key categories of problems that can be applied using ML/DL.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Application area</p></th>
+<th class="head text-center"><p>Example use Cases</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Healthcare</p></td>
+<td class="text-center"><p>Disease prediction and diagnosis, medical image <br> analysis, drug discovery</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Finance</p></td>
+<td class="text-center"><p>Fraud detection, credit scoring, algorithmic trading</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Retail &amp; e-commerce</p></td>
+<td class="text-center"><p>Product recommendations, customer segmentation, <br>demand forecasting</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Transportation &amp; autonomous systems</p></td>
+<td class="text-center"><p>Self-driving cars, traffic prediction, route optimization</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Natural language processing</p></td>
+<td class="text-center"><p>Chatbots and virtual assistants, sentiment analysis, <br>language translation</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Manufacturing &amp; industry</p></td>
+<td class="text-center"><p>Predictive maintenance, quality control, <br>supply chain optimization</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Computer vision</p></td>
+<td class="text-center"><p>Facial recognition, object detection, image classification</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="problems-can-t-be-solve-with-ml">
+<h3>Problems can’t be solve with ML<a class="headerlink" href="#problems-can-t-be-solve-with-ml" title="Link to this heading"></a></h3>
+<p>ML is powerful, but it’s not magic. It’s a tool for finding patterns in data but has no idea what the patterns mean. Therefore it is not a substitute for human reasoning, creativity, or ethical judgment.</p>
+<p>Below are key categories of problems that cannot be solved with ML due to inherent limitations, regardless of data or computational advancements.</p>
+<ul class="simple">
+<li><p><strong>Problems with insufficient or poor-quality data</strong>: ML relies heavily on data. If data is scarce, noisy, biased, or unrepresentative, models fail to generalize. For example, predicting rare events with limited historical data (<em>e.g.</em>, catastrophic asteroid impacts, spread of pandemic) is unreliable.</p></li>
+<li><p><strong>Problems requiring reasoning, understanding, or deep logic</strong>. ML models approximate patterns but don’t understand them. They lack reasoning and common sense unless explicitly designed (<em>e.g.</em>, symbolic AI).</p></li>
+<li><p><strong>Problems that involve subjective judgments or value-based decisions</strong>. ML models don’t “know” what’s right or wrong – they reflect patterns in the data, including biases.</p></li>
+<li><p><strong>Problems outside of distribution generalization</strong>. A model trained on photos of cats can’t accurately classify dogs if it never saw dogs. ML models interpolate between known data. They struggle with novel scenarios far outside the training set.</p></li>
+</ul>
+<div class="admonition-keypoints keypoints admonition" id="keypoints-0">
+<p class="admonition-title">Keypoints</p>
+<ul class="simple">
+<li><p>ML enables computers to learn patterns from data and make predictions or decisions <strong>without being explicitly programmed</strong>.</p></li>
+<li><p>AI, ML, and DL are closely related concepts, with ML being a subset of AI and DL being a subset of ML.</p></li>
+<li><p>AI history has experienced three major booms and two AI winters, driven by advances in algorithms, computing power, data, and changing expectations.</p></li>
+<li><p>ML applications are widespread across domains, including healthcare, science, engineering, finance, industry, and everyday life.</p></li>
+</ul>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../../00-software-setup/" class="btn btn-neutral float-left" title="Setting Up Programming Environment" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../02-fundamentals-of-ML/" class="btn btn-neutral float-right" title="Fundamentals of Machine Learning" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, The contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
