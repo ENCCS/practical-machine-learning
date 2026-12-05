@@ -30,7 +30,7 @@ By the end of the course, the participants will understand how the ML models are
 :caption: Lesson episodes
 :maxdepth: 1
 
-01-intro-to-ML
+episodes/01-intro-to-ML
 02-fundamentals-of-ML
 03-scientific-data-for-ML
 04-data-preparation-for-ML
@@ -60,8 +60,6 @@ guide
 All lessons <https://enccs.se/lessons/>
 ENCCS <https://enccs.se/>
 :::
-
-
 
 
 ## Who is the course for?
