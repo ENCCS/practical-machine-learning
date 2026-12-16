@@ -56,6 +56,24 @@ Public datasets provide an excellent resource for learning, experimentation, and
 
 These datasets are available on platforms like Kaggle, UCI Machine Learning Repository, TensorFlow Datasets, and Hugging Face Datasets, providing accessible resources for practice and innovation.
 
+### Agent-assisted data collection from scientific literature
+
+Public datasets are not always available for a particular research question. In many domains, useful data are reported only in scientific papers, often as a mixture of
+texts, tables, figures, and supplementary files. An agent can help organize this literature-to-data workflow. For example, it can search for relevant papers, record paper identifiers and URLs, call document-extraction tools, apply domain-specific checks, and prepare records for human review. However, the agent should be treated as a workflow coordinator and a source of extraction hypotheses, not as an authority on the scientific content.
+
+A reliable agent-assisted workflow is:
+
+1. **Define the schema first.** Specify the fields, units, identifiers, acceptable missing values, and evidence required for each record before collecting papers, which can be used later for tracing back to the source and verification.
+2. **Collect with provenance.** Save the paper identifier, title, URL, access date, page or table location, and the original text or cell associated with every value.
+3. **Recover document structure.** Convert PDFs into structured text and tables while retaining captions, headers, footnotes, and page information. Plain text extraction alone can lose the relationship between a value and its column heading.
+4. **Extract and normalize conservatively.** Keep raw values and normalized values in separate fields. Preserve units and distinguish, for example, ``mol%``, ``wt%``, and ``at%`` rather than silently converting or conflating them.
+5. **Validate.** Use domain constraints, such as composition totals, expected ranges, schema checks, and identifier consistency. Automatically accept only records that pass the checks; send ambiguous records to a bounded review queue and retain rejected records for diagnosis.
+6. **Evaluate before scaling.** Create a small, manually reviewed gold set sampled across papers, layouts, units, and reporting styles. Measure extraction quality against this set before applying the workflow to a larger corpus.
+7. **Create the ML view last.** Keep a long, evidence-rich table as the authoritative record, then derive the one-row-per-material or one-row-per-sample table needed by an ML model. Missing values should remain missing unless an explicit imputation strategy is applied later.
+
+The upcoming tutorial uses [Docling](https://docling.ai/)  to extract structured data from scientific PDFs, with the hands-on exercises focused mainly on tables. It then applies transparent, [MatSKRAFT](https://arxiv.org/html/2509.10448v2)-informed ideas for composition parsing, validation, provenance tracking, and linking materials to properties. Note that it does not reproduce or execute the MatSKRAFT models.
+
+
 It should be noted that most of the data available by default is too raw to perform statistical analysis. Proper preprocessing is essential before the data can be used to identify meaningful patterns or to train models for prediction. In the following sections, we use the Penguins dataset as an example to demonstrate essential data preprocessing steps. These include handling missing values, detecting and treating outliers, encoding categorical variables, and performing other necessary transformations to prepare the dataset for ML tasks. Proper preprocessing ensures data quality, reduces bias, and improves the performance and reliability of the models we build.
 
 
