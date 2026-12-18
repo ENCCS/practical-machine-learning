@@ -1,0 +1,628 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundamentals of Machine Learning &mdash; Practical Machine Learning  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_lesson.css?v=e9df6548" />
+      <link rel="stylesheet" type="text/css" href="../../_static/term_role_formatting.css?v=4194e21c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_rtd_theme_ext_color_contrast.css?v=01954304" />
+      <link rel="stylesheet" type="text/css" href="../../_static/overrides.css?v=c88db32d" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=187304be"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=35a8b989"></script>
+      <script src="../../_static/minipres.js?v=a0d29692"></script>
+      <script>let toggleHintShow = 'Click to show';</script>
+      <script>let toggleHintHide = 'Click to hide';</script>
+      <script>let toggleOpenOnPrint = 'true';</script>
+      <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+      <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex/" />
+    <link rel="search" title="Search" href="../../search/" />
+    <link rel="next" title="Scientific Data for Machine Learning" href="../../03-scientific-data-for-ML/" />
+    <link rel="prev" title="Introduction to Machine Learning" href="../01-intro-to-ML/" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../" class="icon icon-home">
+            Practical Machine Learning
+              <img src="../../_static/ENCCS.jpg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search/" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Software setup</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../00-software-setup/">Setting Up Programming Environment</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Lesson episodes</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../01-intro-to-ML/">Introduction to Machine Learning</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Fundamentals of Machine Learning</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#types-of-machine-learning">Types of Machine Learning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#supervised-learning">Supervised learning</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#classification">Classification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#regression">Regression</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#unsupervised-learning">Unsupervised learning</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#dimensionality-reduction">Dimensionality Reduction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#clustering">Clustering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#anomaly-detection">Anomaly Detection</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#reinforcement-learning">Reinforcement learning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#other-subtypes-of-ml">Other subtypes of ML</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ml-workflow-and-key-concepts">ML Workflow and Key Concepts</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#step-1-problem-definition-and-project-setup">Step 1: Problem definition and project setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-2-data-collection-and-preprocessing">Step 2: Data collection and preprocessing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-3-model-selection-and-training">Step 3. Model selection and training</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-4-model-evaluation-and-assessment">Step 4. Model evaluation and assessment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-5-hyperparameter-tuning">Step 5. Hyperparameter tuning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-6-model-deployment-monitoring-and-improvement">Step 6. Model deployment, monitoring, and improvement</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ml-libraries">ML Libraries</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../03-scientific-data-for-ML/">Scientific Data for Machine Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../04-data-preparation-for-ML/">Data Preparation for Machine Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../05-supervised-ML-classification/">Supervised Learning (I): Classification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../06-supervised-ML-regression/">Supervised Learning (II): Regression</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../07-unsupervised-ML-clustering/">Unsupervised Learning (I): Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../08-unsupervised-ML-dimensionality-reduction/">Unsupervised Learning (II): Dimensionality Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../09-unsupervised-ML-anomaly-detection/">Unsupervised Learning (II): Anomaly Detection</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-reference/">Quick Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guide/">Instructor’s guide</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://enccs.se/lessons/">All lessons</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://enccs.se/">ENCCS</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../">Practical Machine Learning</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Fundamentals of Machine Learning</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/ENCCS/practical-machine-learning/blob/main/content/episodes/02-fundamentals-of-ML.md" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="fundamentals-of-machine-learning">
+<h1>Fundamentals of Machine Learning<a class="headerlink" href="#fundamentals-of-machine-learning" title="Link to this heading"></a></h1>
+<p>In the previous episode, we explored what ML is and why it matters. We also clarified the relationships between AI, ML, DL, and LLMs, and examined how ML fits into the broader AI landscape. To put this into context, we looked back at the history of AI, including its three major waves of growth and two AI winters. Finally, we explored representative applications of ML across different domains.</p>
+<p>In this episode, we will cover several fundamental aspects of ML, including different types of ML, key concepts and terminology, typical ML workflow, and some of the most widely used ML/DL libraries.</p>
+<div class="admonition-objectives objectives admonition" id="objectives-0">
+<p class="admonition-title">Objectives</p>
+<ul class="simple">
+<li><p>Describe the representative types of machine learning (supervised, unsupervised, semi-supervised, reinforcement learning).</p></li>
+<li><p>Explain the general workflow of a machine learning project.</p></li>
+<li><p>Introduce representative machine learning libraries and discuss their pros and cons.</p></li>
+</ul>
+</div>
+<div class="admonition-instructor-note instructor-note admonition" id="instructor-note-0">
+<p class="admonition-title">Instructor note</p>
+<ul class="simple">
+<li><p>20 min teaching</p></li>
+<li><p>10 min exercises/discussion</p></li>
+</ul>
+</div>
+<section id="types-of-machine-learning">
+<h2>Types of Machine Learning<a class="headerlink" href="#types-of-machine-learning" title="Link to this heading"></a></h2>
+<p>Machine learning (ML) can be broadly categorized into three main types depending on how the models learn from input data and the nature of the input data they process.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../_images/ml-three-types.png"><img alt="../../_images/ml-three-types.png" src="../../_images/ml-three-types.png" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><em>Figure: Three main types of machine learning. Main approaches include classification and regression under the supervised learning and clustering under the unsupervised learning. Reinforcement learning enhance the model performance by interacting with environment. Coloured dots and triangles represent the training data. Yellow stars represent the new data which can be predicted by the trained model. This figure was taken from the paper <a class="reference external" href="https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2021.720694/full">Machine Learning Techniques for Personalised Medicine Approaches in Immune-Mediated Chronic Inflammatory Diseases: Applications and Challenges</a></em>.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<section id="supervised-learning">
+<h3>Supervised learning<a class="headerlink" href="#supervised-learning" title="Link to this heading"></a></h3>
+<p>Suppose we want to build a ML model to determine whether an animal is a cat or a dog based on its physical characteristics including body length, ear shape, tail length, <em>etc.</em>.</p>
+<ul class="simple">
+<li><p>To train such a model, we first need a dataset containing examples of both cats and dogs. Each example should include the animal’s physical measurements as well as its correct category (cat or dog).</p></li>
+<li><p>In this example, the physical measurements are called <strong>features</strong>. They are the input variables that the model uses to learn patterns and make predictions. The animal’s category (cat or dog) is called <strong>label</strong>, which represents the correct answer we want the model to learn to predict.</p></li>
+<li><p>During training, we provide the model with many examples of animals, including their features and corresponding labels. By examining these examples, the model learns patterns and relationships between physical characteristics and animal categories.</p></li>
+<li><p>Once training is complete, we can provide the model with the physical measurements of a new animal that it has never seen before. The model then uses what it has learned to predict whether the animal is a cat or a dog.</p></li>
+</ul>
+<p>This approach is called <strong>supervised learning</strong> because the learning process is guided by labeled examples. The labels act like a teacher, providing the correct answers during training so that the model can learn from its predictions and improve its accuracy.</p>
+<p>Supervised learning can be further divided into two major types: classification and regression. The key difference between them is the type of output the model is expected to predict.</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../../_images/supervised-learning.png"><img alt="../../_images/supervised-learning.png" src="../../_images/supervised-learning.png" style="width: 90%;" />
+</a>
+</figure>
+<section id="classification">
+<h4>Classification<a class="headerlink" href="#classification" title="Link to this heading"></a></h4>
+<p>Suppose our task is to predict whether an animal is a cat or a dog based on its physical measurements. In this case, the model’s output is one of a set of predefined, discrete categories (also called classes).
+This type of supervised learning task is called <strong>classification</strong> because the goal is to classify an input into one or more categories.</p>
+<p>Other examples of classification include email spam detection (spam or not spam), medical diagnosis (disease or no disease).</p>
+</section>
+<section id="regression">
+<h4>Regression<a class="headerlink" href="#regression" title="Link to this heading"></a></h4>
+<p>Suppose we want to predict an animal’s tail length based on its other physical measurements. In this case, the model’s output is a numerical value that can take a continuous range of possible values.
+This type of supervised learning task is called <strong>regression</strong> because the goal is to predict a continuous numerical value.</p>
+<p>Other examples of regression include house price prediction, emperature forecasting, redicting a person’s height based on other physical characteristics.</p>
+</section>
+</section>
+<section id="unsupervised-learning">
+<h3>Unsupervised learning<a class="headerlink" href="#unsupervised-learning" title="Link to this heading"></a></h3>
+<p>In the previous example, we explored supervised learning, where we trained a model using animals’ physical measurements (features) together with their corresponding labels (cat or dog). But what if we have a dataset containing physical measurements of many animals, without knowing which ones are cats or dogs? In other words, <strong>we have features, but no labels</strong>.</p>
+<p>Can a ML model still learn something useful from this data?
+The answer is yes! This is where <strong>unsupervised learning</strong> comes in. Unlike supervised learning, unsupervised learning does not rely on labeled training examples. Instead, the model is given data without predefined labels and tries to <strong>discover hidden patterns, meaningful structures, similarities, or unusual observations within data</strong>.</p>
+<p>There are three representative categories of unsupervised learning that we will explore: <strong>dimensionality reduction</strong>, <strong>clustering</strong>, and <strong>anomaly detection</strong>.</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../../_images/unsupervised-learning.png"><img alt="../../_images/unsupervised-learning.png" src="../../_images/unsupervised-learning.png" style="width: 90%;" />
+</a>
+</figure>
+<section id="dimensionality-reduction">
+<h4>Dimensionality Reduction<a class="headerlink" href="#dimensionality-reduction" title="Link to this heading"></a></h4>
+<p>Suppose each animal in dataset is described by 20 different physical measurements, such as body weight, body height, body length, tail length, ear size, fur characteristics, and so on. Working with so many features can make the dataset complicated and difficult to visualize or analyze.
+<strong>Dimensionality reduction aims to reduce number of features while preserving as much important information as possible</strong>.</p>
+<p>For example, an algorithm might transform the original 20 physical measurements into just two or three new features. We could then visualize the animals in a 2D or 3D space and explore how they are distributed. Interestingly, even though we don’t have cat-or-dog labels, animals with similar physical characteristics may appear close to one another in this reduced-dimensional space.</p>
+</section>
+<section id="clustering">
+<h4>Clustering<a class="headerlink" href="#clustering" title="Link to this heading"></a></h4>
+<p>Suppose we want to discover whether the animals in dataset naturally fall into different groups based on their physical characteristics. This is a clustering task.</p>
+<p><strong>Clustering algorithms group data points based on their similarities</strong>. Animals with similar physical measurements are placed in the same cluster, while animals with substantially different characteristics are placed in different clusters.</p>
+<p>For example, an algorithm might discover two major groups:</p>
+<ul class="simple">
+<li><p><strong>Cluster 1:</strong> Animals that tend to have smaller bodies, shorter tails, and certain ear characteristics.</p></li>
+<li><p><strong>Cluster 2:</strong> Animals that tend to have larger bodies, longer tails, and different ear characteristics.</p></li>
+<li><p>These clusters might roughly correspond to cats and dogs, respectively.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Note that we never told the algorithm which animals were cats or dogs. It discovered the groups based entirely on similarities in their physical measurements.</p>
+<p>However, clustering does not guarantee that the resulting groups will correspond exactly to cats and dogs. The algorithm only identifies patterns and similarities in the data; interpreting what those groups represent is up to us.</p>
+</div>
+</section>
+<section id="anomaly-detection">
+<h4>Anomaly Detection<a class="headerlink" href="#anomaly-detection" title="Link to this heading"></a></h4>
+<p>Suppose our dataset contains physical measurements of thousands of animals, and most animals have relatively typical characteristics. However, a few animals have unusual combinations of measurements. For example, an animal might have an exceptionally large body but an unusually short tail, or an unusually small body combined with very large ears.</p>
+<p><strong>Anomaly detection aims to identify these unusual observations that differ significantly from the general patterns in dataset</strong>.</p>
+<p>These unusual observations could represent:</p>
+<ul class="simple">
+<li><p>Animals with rare or unusual physical characteristics.</p></li>
+<li><p>Measurement errors or incorrectly recorded data.</p></li>
+<li><p>Animals belonging to a different species that was not considered in the original dataset.</p></li>
+</ul>
+<p>It is important to note that an anomaly is not necessarily an error or an invalid observation. It is simply a data point that deviates from the patterns identified in the majority of the dataset.</p>
+</section>
+</section>
+<section id="reinforcement-learning">
+<h3>Reinforcement learning<a class="headerlink" href="#reinforcement-learning" title="Link to this heading"></a></h3>
+<p>Imagine we want to train a dog to sit when given a command. Initially, the dog does not know what “sit” means, so it may try different actions, such as standing, walking, or sitting. Whenever it performs the desired action, we reward it with a treat or praise. Through repeated attempts and feedback, the dog gradually learns which actions lead to rewards and becomes more likely to sit when it hears the command.</p>
+<p>This is the basic idea behind <strong>reinforcement learning</strong> (RL). Rather than learning from labeled examples, <strong>an agent learns by interacting with an environment, taking actions, and receiving rewards or penalties</strong>. Its goal is to learn a strategy (called a policy) that maximizes the total reward over time. In our example, the dog is the agent, its surroundings are the environment, its actions include sitting or standing, and treats represent rewards.</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../../_images/reinforcement-learning.png"><img alt="../../_images/reinforcement-learning.png" src="../../_images/reinforcement-learning.png" style="width: 90%;" />
+</a>
+</figure>
+<p>Other representative applications of reinforcement learning include <strong>autonomous driving</strong> and <strong>robotics</strong>, which are important areas of Physical AI.</p>
+<ul class="simple">
+<li><p>For example, an autonomous vehicle can learn to navigate roads, avoid obstacles, and make driving decisions by interacting with a simulated environment and receiving rewards for safe and efficient driving.</p></li>
+<li><p>Similarly, robots can learn to walk, grasp objects, and perform complex physical tasks through repeated trials and feedback.</p></li>
+</ul>
+</section>
+<section id="other-subtypes-of-ml">
+<h3>Other subtypes of ML<a class="headerlink" href="#other-subtypes-of-ml" title="Link to this heading"></a></h3>
+<p>In addition to supervised, unsupervised, and reinforcement learning, there are several other important learning paradigms in ML. We continue using our cat-and-dog example to understand three of them.</p>
+<ul class="simple">
+<li><p><strong>Semi-supervised learning</strong> combines a small amount of labeled data with a large amount of unlabeled data. It is particularly useful when labeling data is expensive or time-consuming. For example, suppose we have 100 animal images labeled as cats or dogs, along with 900 unlabeled animal images. We can use both datasets to train a model that learns to distinguish cats from dogs more effectively.</p></li>
+<li><p><strong>Self-supervised learning</strong> allows a model to generate its own learning signals from unlabeled data, without requiring manually assigned labels. For example, given an animal image, we might hide a portion of the image and train the model to predict the missing part. By repeating this process with many cat and dog images, the model learns useful visual representations that can later be used for cat-and-dog classification.</p></li>
+<li><p><strong>Transfer learning</strong> involves taking a model that has already been trained on a large, general dataset and adapting it to a new, related task. For example, we could start with an image recognition model pretrained on millions of images and fine-tune it using a relatively small dataset of cat and dog images. This can significantly reduce the amount of training data, computational resources, and time required.</p></li>
+</ul>
+<p>These learning paradigms extend the capabilities of machine learning, making it more effective in situations where labeled data, training time, or computational resources are limited.</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../../_images/other-subtypes-of-ml.png"><img alt="../../_images/other-subtypes-of-ml.png" src="../../_images/other-subtypes-of-ml.png" style="width: 90%;" />
+</a>
+</figure>
+</section>
+</section>
+<section id="ml-workflow-and-key-concepts">
+<h2>ML Workflow and Key Concepts<a class="headerlink" href="#ml-workflow-and-key-concepts" title="Link to this heading"></a></h2>
+<p>Now that we have covered different types of ML, we move on to another important topic: <strong>the general workflow of a machine learning project</strong>.</p>
+<p>Suppose we want to build a ML model that can distinguish cats from dogs based on their physical characteristics. How should we approach this task? What steps do we need to follow, from the initial idea all the way to a working model?</p>
+<p>In general, a ML project involves several key stages: defining the problem and setting up the project, collecting and preparing data, selecting and training a model, evaluating its performance, tuning hyperparameters to improve model’s performance, and finally deploying it for real-world use.</p>
+<p>Let’s walk through these stages one by one, using our cat-and-dog example.</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../../_images/ml-workflow.png"><img alt="../../_images/ml-workflow.png" src="../../_images/ml-workflow.png" style="width: 90%;" />
+</a>
+</figure>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../../_images/ml-workflow2.png"><img alt="../../_images/ml-workflow2.png" src="../../_images/ml-workflow2.png" style="width: 90%;" />
+</a>
+</figure>
+<section id="step-1-problem-definition-and-project-setup">
+<h3>Step 1: Problem definition and project setup<a class="headerlink" href="#step-1-problem-definition-and-project-setup" title="Link to this heading"></a></h3>
+<p>The first step is to clearly define the problem we want to solve. Going back to our example, the goal is quite straightforward: we want to build a model that can predict whether an animal is a cat or a dog based on its physical measurements.</p>
+<p>At this stage, we need to think about a few questions:</p>
+<ul class="simple">
+<li><p>What exactly are we trying to predict?</p></li>
+<li><p>What kind of data do we need?</p></li>
+<li><p>What should the model produce as its output?</p></li>
+<li><p>Is ML an appropriate approach to solve this problem?</p></li>
+</ul>
+<p>Once we understand the problem, we can set up our development environment. This includes choosing a programming language, installing the necessary libraries, deciding whether we need a CPU or GPU, and organizing our project files and folders.</p>
+<p>In other words, we first need to know what we want to achieve, and then prepare the tools and environment to get the job done.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Key Concepts</p></th>
+<th class="head text-center"><p>Short explanation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Problem definition</p></td>
+<td class="text-center"><p>Clearly describe the problem we want to solve and what we expect <br>the model to achieve.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>ML task</p></td>
+<td class="text-center"><p>Identify whether we are dealing with classification, regression, clustering, <br>or another type of task.</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Development environment</p></td>
+<td class="text-center"><p>The hardware and software setup we use to develop and <br>run a ML project.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>ML libraries/frameworks</p></td>
+<td class="text-center"><p>Software tools such as Scikit-learn, PyTorch, and TensorFlow that <br>provide ready-to-use algorithms and functions.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="dropdown callout admonition" id="callout-0">
+<p class="admonition-title">Recommendations for setting up a ML project</p>
+<p><strong>Project Setup</strong> is the process of preparing the computing environment, software tools, and project structure required to develop, train, test, and evaluate a ML model. Key aspects to consider when setting up an ML project include:</p>
+<ul class="simple">
+<li><p>Hardware and computing resources: CPU, RAM, SSD storage, GPU, and access to HPC or cloud computing platforms.</p></li>
+<li><p>Software and dependencies: Programming languages (<em>e.g.</em>, Python), ML/DL frameworks (<em>e.g.</em>, PyTorch, TensorFlow, Scikit-learn), libraries, IDEs, and development tools.</p></li>
+<li><p>Data management: Organize raw and processed data, define data sources and storage locations, and consider data quality and access permissions.</p></li>
+<li><p>Project structure: Organize source code, notebooks, datasets, trained models, tests, and configuration files into dedicated directories.</p></li>
+<li><p>Version control and reproducibility: Use Git, manage software dependencies, record configurations and hyperparameters, and track experiments.</p></li>
+<li><p>Documentation and testing: Provide README instructions, document the project setup, and implement basic tests to ensure code quality and reliability.</p></li>
+</ul>
+<p>A typical ML project structure looks like this:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  ML_Project/
+  ├── data/                 # raw and processed data
+  │   ├── raw/              # original, unprocessed data
+  │   ├── processed/        # cleaned, preprocessed data
+  ├── notebooks/            # jupyter notebooks for EDA &amp; modeling
+  ├── src/                  # source code
+  │   ├── utils/            # utility functions (*e.g.*, metrics, logging)
+  │   ├── preprocessing.py  # data cleaning script  
+  │   └── train.py          # model training script
+  ├── models/               # trained model files (*e.g.*, .pkl, .h5)
+  ├── tests/                # unit and integration tests
+  ├── README.md             # project overview and setup instructions
+  ├── requirements.txt      # project dependencies
+  ├── config.yaml           # configuration file for hyperparameters and paths
+</pre></div>
+</div>
+</div>
+</section>
+<section id="step-2-data-collection-and-preprocessing">
+<h3>Step 2: Data collection and preprocessing<a class="headerlink" href="#step-2-data-collection-and-preprocessing" title="Link to this heading"></a></h3>
+<p>Once we have defined the problem, the next step is to collect the data needed to train our model.</p>
+<p>For our cat-and-dog example, we need a dataset containing many cats and dogs, together with their physical measurements, such as body weight, body height, body length, tail length, and ear characteristics. For supervised learning tasks, we also need the correct labels indicating whether each animal is a cat or a dog.</p>
+<p>However, collecting data is not enough. Real-world data is often messy. We may have missing measurements, duplicated records, inconsistent formats, or incorrect values. So, before feeding the data into our model, we need to clean and prepare it. This process is called <strong>data preprocessing</strong>. Below are some important preprocessing techniques.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Concept</p></th>
+<th class="head text-center"><p>Short explanation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Data collection</p></td>
+<td class="text-center"><p>Gathering relevant data from different sources, such as <br>databases, files, sensors, or APIs.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Features</p></td>
+<td class="text-center"><p>The input variables that describe each animal, such as <br>its weight, height, and tail length.</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Labels</p></td>
+<td class="text-center"><p>The correct answers we want the model to predict, in this case, <br>whether an animal is a cat or a dog.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Missing values</p></td>
+<td class="text-center"><p>Data entries that are absent or unavailable, which may need <br>to be removed or filled in.</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Duplicate records</p></td>
+<td class="text-center"><p>Repeated data samples that may need to be removed to <br>avoid distorting dataset.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Outliers</p></td>
+<td class="text-center"><p>Data points that are unusually different from most other observations <br>and may need further investigation.</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Normalization / Scaling</p></td>
+<td class="text-center"><p>Adjusting numerical features to comparable ranges so that <br>differences in their scales do not negatively affect certain algorithms.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Encoding categorical variables</p></td>
+<td class="text-center"><p>Converting non-numerical values, such as ear shape (“pointed” or <br>”floppy”), into numerical representations that a model can process.</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Exploratory Data Analysis (EDA)</p></td>
+<td class="text-center"><p>Exploring and visualizing the dataset to understand its distributions, <br>relationships, patterns, and potential problems.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Feature engineering</p></td>
+<td class="text-center"><p>Selecting existing features or creating new ones that may <br>help the model make better predictions.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="dropdown callout admonition" id="callout-1">
+<p class="admonition-title">Feature engineering</p>
+<p>Feature engineering is a crucial step in ML process that involves <strong>transforming raw data into meaningful and informative features to improve model performance</strong>. It consists of several stages, including:</p>
+<ul class="simple">
+<li><p><strong>feature selection</strong>, which identifies the most relevant features and removes redundant or irrelevant ones;</p></li>
+<li><p><strong>feature extraction</strong>, which derives new features from existing data to capture useful patterns and relationships;</p></li>
+<li><p><strong>feature transformation</strong>, which modifies features through techniques such as normalization, standardization, and encoding to make them more suitable for machine learning algorithms;</p></li>
+<li><p><strong>feature construction</strong>, which creates new features by combining or deriving information from existing variables, and feature evaluation, which assesses the quality and contribution of the selected or generated features to model performance.</p></li>
+</ul>
+<p>All these stages help reduce data complexity, improve model accuracy, minimize overfitting, and enhance the interpretability and efficiency of machine learning models.</p>
+</div>
+</section>
+<section id="step-3-model-selection-and-training">
+<h3>Step 3. Model selection and training<a class="headerlink" href="#step-3-model-selection-and-training" title="Link to this heading"></a></h3>
+<p>Now that our data is ready, we can move on to choosing and training a ML model. There are many different algorithms available, and our choice depends on the problem we are trying to solve and the type of data we have.</p>
+<p>For our cat-and-dog classification task, we could start with relatively simple algorithms, such as logistic regression or decision trees. We could also try more advanced approaches, such as random forests or neural networks.</p>
+<p>Once we select an algorithm, we feed training data into it. The model then learns patterns and relationships between input features and their corresponding labels.
+For example, it may learn that certain combinations of body weight, body length, and ear characteristics are more commonly associated with cats, while other combinations are more commonly associated with dogs.</p>
+<p>The goal of training is to find a model that can make accurate predictions, not only on training data but also on new animals it has never seen before.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Concept</p></th>
+<th class="head text-center"><p>Short explanation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Model</p></td>
+<td class="text-center"><p>A mathematical or computational system that learns patterns from data and <br>uses them to make predictions.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Algorithm</p></td>
+<td class="text-center"><p>The learning method used to train a model, such as a decision tree <br>or logistic regression.</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Model training</p></td>
+<td class="text-center"><p>The process of feeding training data into an algorithm so that it can <br>learn patterns and relationships.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Parameters</p></td>
+<td class="text-center"><p>Internal values that the model learns from training data, such as <br>weights in a neural network.</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Hyperparameters</p></td>
+<td class="text-center"><p>Settings chosen before or during training that control how the model learns, <br>such as learning rate or tree depth.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Loss function</p></td>
+<td class="text-center"><p>A mathematical function that measures how far the model’s predictions <br>from the correct answers during training.</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Optimization</p></td>
+<td class="text-center"><p>The process of adjusting model parameters to reduce the loss and <br>improve predictions.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="step-4-model-evaluation-and-assessment">
+<h3>Step 4. Model evaluation and assessment<a class="headerlink" href="#step-4-model-evaluation-and-assessment" title="Link to this heading"></a></h3>
+<p>After training, we naturally want to know: <strong>How well does our model actually perform</strong>? We need to evaluate the model to see whether it has learned useful patterns and, more importantly, whether it can generalize to new, unseen data.</p>
+<p>For our cat-and-dog example, we can use the test dataset to check how many animals the model correctly identifies as cats or dogs. There are several metrics we can use to measure model performance.</p>
+<ul class="simple">
+<li><p>For classification tasks, some common metrics include accuracy, precision, recall, and F1-score.</p>
+<ul>
+<li><p>We can also use a confusion matrix to get a more detailed picture of the model’s predictions, including how many cats it correctly identifies and how often it confuses cats with dogs.</p></li>
+</ul>
+</li>
+<li><p>For regression tasks, we can use metrics such as Mean Absolute Error (MAE) and Mean Squared Error (MSE), rather than classification accuracy to measure model performance.</p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Concept</p></th>
+<th class="head text-center"><p>Short explanation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Model evaluation</p></td>
+<td class="text-center"><p>Measuring how well a trained model performs on data it has not seen during training.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Accuracy</p></td>
+<td class="text-center"><p>The proportion of all predictions that are correct.</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Precision</p></td>
+<td class="text-center"><p>Among all animals predicted to be cats, the proportion that are actually cats.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Recall</p></td>
+<td class="text-center"><p>Among all actual cats, the proportion correctly identified by the model.</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>F1-score</p></td>
+<td class="text-center"><p>A metric that combines precision and recall into a single score.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Confusion matrix</p></td>
+<td class="text-center"><p>A table showing correct and incorrect predictions for each class.</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Generalization</p></td>
+<td class="text-center"><p>The model’s ability to perform well on new, previously unseen data.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Overfitting</p></td>
+<td class="text-center"><p>When a model learns the training data too closely, including noise, <br>and performs poorly on new data.</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Underfitting</p></td>
+<td class="text-center"><p>When a model is too simple to capture important patterns in the training data.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="step-5-hyperparameter-tuning">
+<h3>Step 5. Hyperparameter tuning<a class="headerlink" href="#step-5-hyperparameter-tuning" title="Link to this heading"></a></h3>
+<p>What if our model does not perform as well as we expected? Can we improve it? One way is through <strong>hyperparameter tuning</strong>.</p>
+<ul class="simple">
+<li><p><strong>Hyperparameters</strong> are settings that we choose before or during the training process, rather than parameters that the model learns directly from the training data.</p>
+<ul>
+<li><p>For example, in a decision tree, we can adjust the maximum depth of the tree. In a neural network, we might experiment with the learning rate or the number of hidden layers.</p></li>
+</ul>
+</li>
+<li><p>By trying different combinations of hyperparameters and comparing their performance, we can find settings that help our model perform better.</p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Concept</p></th>
+<th class="head text-center"><p>Short explanation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Hyperparameter tuning</p></td>
+<td class="text-center"><p>Finding suitable hyperparameter settings to improve model performance.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Grid search</p></td>
+<td class="text-center"><p>Trying all specified combinations of hyperparameter values to <br>find a good configuration.</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Random search</p></td>
+<td class="text-center"><p>Trying randomly selected combinations of hyperparameter values.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Cross-validation</p></td>
+<td class="text-center"><p>Repeatedly training and validating a model on different subsets of <br>the training data to obtain a more reliable performance estimate.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In practice, model selection, evaluation, and hyperparameter tuning are often performed iteratively. Different algorithms may be tested, their hyperparameters adjusted, and their performance evaluated to progressively improve the model.</p>
+<p>If necessary, we may also revisit earlier stages, such as data preprocessing and feature engineering, to further refine the input data and enhance model performance.</p>
+</div>
+</section>
+<section id="step-6-model-deployment-monitoring-and-improvement">
+<h3>Step 6. Model deployment, monitoring, and improvement<a class="headerlink" href="#step-6-model-deployment-monitoring-and-improvement" title="Link to this heading"></a></h3>
+<p>Finally, once we are satisfied with model’s performance, we can move on to deployment. <strong>Model deployment</strong> means making the trained model available for real-world use. For example, we could integrate our cat-and-dog classifier into a web application where users provide an animal’s physical measurements (or an animal image), and the model returns a prediction: cat or dog.</p>
+<p>Once deployed, the model can receive new inputs and make predictions. This process is often called <strong>inference</strong>. But our work does not stop once the model is deployed. We also need to monitor its performance over time. In real-world situations, new data may differ from the data used during training, and model’s predictions may become less accurate. When this happens, we may need to collect new data, retrain the model, or adjust its settings to maintain good performance. Therefore, <strong>ML is not necessarily a one-time process</strong>. It is often an ongoing cycle of training, evaluating, deploying, monitoring, and improving the model.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Concept</p></th>
+<th class="head text-center"><p>Short explanation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Model deployment</p></td>
+<td class="text-center"><p>Making a trained model available in a real-world application or <br>production environment.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Inference / Prediction</p></td>
+<td class="text-center"><p>Using a trained model to generate predictions for new, previously unseen data.</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Model monitoring</p></td>
+<td class="text-center"><p>Continuously tracking a deployed model’s performance and reliability.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Data drift</p></td>
+<td class="text-center"><p>When the characteristics or distribution of incoming data change <br>over time compared with the training data.</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Model retraining</p></td>
+<td class="text-center"><p>Training the model again using new or updated data to maintain <br>or improve its performance.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Model improvement</p></td>
+<td class="text-center"><p>Updating the model, its data, or its configuration <br>to improve its performance over time.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="ml-libraries">
+<h2>ML Libraries<a class="headerlink" href="#ml-libraries" title="Link to this heading"></a></h2>
+<p>Python has a rich ecosystem of open-source libraries supporting the entire ML (DL) workflow, covering data processing, training, evaluation, and model development. The following are some of the most widely used libraries:</p>
+<ul class="simple">
+<li><p><strong>NumPy and pandas</strong>: Fundamental tools for numerical computing and data manipulation. NumPy provides efficient multidimensional arrays and mathematical operations, while pandas supports data cleaning, transformation, and analysis.</p></li>
+<li><p><strong>SciPy</strong>: Provides scientific and numerical computing tools, including optimization, statistical functions, and signal processing.</p></li>
+<li><p><strong>Scikit-learn</strong>: A comprehensive library for classical ML, supporting classification, regression, clustering, dimensionality reduction, preprocessing, and model evaluation.</p></li>
+<li><p><strong>PyTorch and TensorFlow</strong>: Popular deep learning frameworks for building and training neural networks. Both support GPU acceleration and applications such as computer vision and natural language processing.</p>
+<ul>
+<li><p><strong>Keras:</strong> A high-level API for developing neural networks with a simple and user-friendly interface, commonly used with TensorFlow.</p></li>
+</ul>
+</li>
+<li><p><strong>XGBoost, LightGBM, and CatBoost</strong>: High-performance gradient boosting libraries, particularly effective for structured and tabular data.</p></li>
+<li><p><strong>Hugging Face Transformers</strong>: Provides access to pretrained transformer models for natural language processing, computer vision, and generative AI.</p></li>
+<li><p><strong>JAX</strong>: Supports high-performance numerical computing, automatic differentiation, and accelerated machine learning research.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It should be noted that the choice of libraries depends on the problem being addressed, the type of data, computational requirements, and project objectives. In practice, multiple libraries are often combined within a single ML (DL) project, with each serving a specific purpose.</p>
+</div>
+<p>The following table summarizes the main categories of Python libraries in data science and ML/DL applications, along with representative packages and their applications.</p>
+<p>==one table here==</p>
+<div class="admonition-keypoints keypoints admonition" id="keypoints-0">
+<p class="admonition-title">Keypoints</p>
+<ul class="simple">
+<li><p>Representative types of machine learning include supervised learning, unsupervised learning, semi-supervised, reinforcement learning, and the other subtypes.
+Supervised and unsupervised learnings with specific tasks will be covered in this workshop.</p></li>
+<li><p>The general workflow of a machine learning project include identification of problems, data collection, data preprocessing and processing, training and evaluating model performance, and fine-tuning model hyperparameters, and finally depolyment.</p></li>
+<li><p>Representative machine learning libraries include Scikit-learn, Keras, TensorFlow, PyTorch, <em>etc.</em>.</p></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../01-intro-to-ML/" class="btn btn-neutral float-left" title="Introduction to Machine Learning" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../03-scientific-data-for-ML/" class="btn btn-neutral float-right" title="Scientific Data for Machine Learning" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, The contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
