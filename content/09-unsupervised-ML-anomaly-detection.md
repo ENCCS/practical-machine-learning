@@ -286,6 +286,26 @@ If possible, inject synthetic anomalies or use historical incidents as weak labe
 | Autoencoder | Reconstruction-Based | Handles complex patterns | Requires neural networks |
 
 
+## Exercises
+
+:::{exercise} Finding unusual penguins
+
+In this exercise (code examples are available in the [Jupyter Notebook](./jupyter-notebooks/9-ML-Anomaly-Detection-Penguins.ipynb)), we will
+- Hide a few Gentoo and Chinstrap penguins among Adelie penguins, and try to find them without using the species labels.
+- Compare the modified z-score with Elliptic Envelope, Isolation Forest, LOF, and One-Class SVM.
+- Evaluate the detectors with precision, recall, ROC-AUC, and PR-AUC, and choose a threshold.
+:::
+
+:::{exercise} Finding unusual wines
+
+In this exercise (code examples and solutions are available in the [Jupyter Notebook](./jupyter-notebooks/9-ML-Anomaly-Detection-Wine.ipynb)), we will
+- Apply the same detectors to the Wine dataset, which has 13 features.
+- Compare training on normal samples only with training on data that contains some anomalies.
+- (Advanced) Build an autoencoder with PyTorch, and a simple version of PatchCore for tabular data.
+- (Advanced) Compare all seven methods, and find out which features made a wine unusual.
+:::
+
+
 :::{keypoints}
 - Anomaly detection identifies rare or unusual observations.
 - Most anomaly detection tasks are unsupervised.
