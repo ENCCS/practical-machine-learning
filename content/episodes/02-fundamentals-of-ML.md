@@ -59,7 +59,7 @@ Supervised learning can be further divided into two major types: classification 
 :::
 
 
-### Classification
+#### Classification
 
 Suppose our task is to predict whether an animal is a cat or a dog based on its physical measurements. In this case, the model's output is one of a set of predefined, discrete categories (also called classes).
 This type of supervised learning task is called **classification** because the goal is to classify an input into one or more categories.
@@ -76,8 +76,6 @@ This type of supervised learning task is called **regression** because the goal 
 
 
 Other examples of regression include house price prediction, emperature forecasting, redicting a person's height based on other physical characteristics.
-
-
 
 
 ### Unsupervised learning
@@ -149,14 +147,18 @@ These unusual observations could represent:
 It is important to note that an anomaly is not necessarily an error or an invalid observation. It is simply a data point that deviates from the patterns identified in the majority of the dataset.
 
 
-
-
 ### Reinforcement learning
 
 
 Imagine we want to train a dog to sit when given a command. Initially, the dog does not know what "sit" means, so it may try different actions, such as standing, walking, or sitting. Whenever it performs the desired action, we reward it with a treat or praise. Through repeated attempts and feedback, the dog gradually learns which actions lead to rewards and becomes more likely to sit when it hears the command.
 
 This is the basic idea behind **reinforcement learning** (RL). Rather than learning from labeled examples, **an agent learns by interacting with an environment, taking actions, and receiving rewards or penalties**. Its goal is to learn a strategy (called a policy) that maximizes the total reward over time. In our example, the dog is the agent, its surroundings are the environment, its actions include sitting or standing, and treats represent rewards.
+
+
+:::{figure} ../images/fundamentals/reinforcement-learning.png
+:align: center
+:width: 90%
+:::
 
 
 Other representative applications of reinforcement learning include **autonomous driving** and **robotics**, which are important areas of Physical AI.
@@ -175,6 +177,11 @@ In addition to supervised, unsupervised, and reinforcement learning, there are s
 
 
 These learning paradigms extend the capabilities of machine learning, making it more effective in situations where labeled data, training time, or computational resources are limited.
+
+:::{figure} ../images/fundamentals/other-subtypes-of-ml.png
+:align: center
+:width: 90%
+:::
 
 
 ## ML Workflow and Key Concepts
@@ -217,10 +224,10 @@ In other words, we first need to know what we want to achieve, and then prepare 
 
 | Key Concepts | Short explanation |
 | :----------: | :---------------: |
-| Problem definition | Clearly describe the problem we want to solve and what we expect the model to achieve. |
-| ML task | Identify whether we are dealing with classification, regression, clustering, or another type of machine learning task.
-| Development environment | The hardware and software setup we use to develop and run our machine learning project. |
-| ML libraries/frameworks | Software tools such as Scikit-learn, PyTorch, and TensorFlow that provide ready-to-use algorithms and functions. |
+| Problem definition | Clearly describe the problem we want to solve and what we expect <br>the model to achieve. |
+| ML task | Identify whether we are dealing with classification, regression, clustering, <br>or another type of task.
+| Development environment | The hardware and software setup we use to develop and <br>run a ML project. |
+| ML libraries/frameworks | Software tools such as Scikit-learn, PyTorch, and TensorFlow that <br>provide ready-to-use algorithms and functions. |
 
 
 :::{callout} Recommendations for setting up a ML project
@@ -269,16 +276,16 @@ However, collecting data is not enough. Real-world data is often messy. We may h
 
 | Concept | Short explanation |
 | :-----: | :---------------: |
-| Data collection | Gathering relevant data from different sources, such as databases, files, sensors, or APIs. |
-| Features | The input variables that describe each animal, such as its weight/height, and tail length. |
-| Labels | The correct answers we want the model to predict, in this case, whether an animal is a cat or a dog. |
-| Missing values | Data entries that are absent or unavailable, which may need to be removed or filled in. |
-| Duplicate records | Repeated data samples that may need to be removed to avoid distorting dataset. |
-| Outliers | Data points that are unusually different from most other observations and may need further investigation. |
-| Normalization / Scaling | Adjusting numerical features to comparable ranges so that differences in their scales do not negatively affect certain algorithms. |
-| Encoding categorical variables | Converting non-numerical values, such as ear shape ("pointed" or "floppy"), into numerical representations that a model can process. |
-| Exploratory Data Analysis (EDA) | Exploring and visualizing the dataset to understand its distributions, relationships, patterns, and potential problems. |
-| Feature engineering | Selecting existing features or creating new ones that may help the model make better predictions. |
+| Data collection | Gathering relevant data from different sources, such as <br>databases, files, sensors, or APIs. |
+| Features | The input variables that describe each animal, such as <br>its weight, height, and tail length. |
+| Labels | The correct answers we want the model to predict, in this case, <br>whether an animal is a cat or a dog. |
+| Missing values | Data entries that are absent or unavailable, which may need <br>to be removed or filled in. |
+| Duplicate records | Repeated data samples that may need to be removed to <br>avoid distorting dataset. |
+| Outliers | Data points that are unusually different from most other observations <br>and may need further investigation. |
+| Normalization / Scaling | Adjusting numerical features to comparable ranges so that <br>differences in their scales do not negatively affect certain algorithms. |
+| Encoding categorical variables | Converting non-numerical values, such as ear shape ("pointed" or <br>"floppy"), into numerical representations that a model can process. |
+| Exploratory Data Analysis (EDA) | Exploring and visualizing the dataset to understand its distributions, <br>relationships, patterns, and potential problems. |
+| Feature engineering | Selecting existing features or creating new ones that may <br>help the model make better predictions. |
 
 
 :::{callout} Feature engineering
@@ -312,13 +319,13 @@ The goal of training is to find a model that can make accurate predictions, not 
 
 | Concept | Short explanation |
 | :-----: | :---------------: |
-| Model | A mathematical or computational system that learns patterns from data and uses them to make predictions. |
-| Algorithm | The learning method used to train a model, such as a decision tree or logistic regression. |
-| Model training | The process of feeding training data into an algorithm so that it can learn patterns and relationships. |
-| Parameters | Internal values that the model learns from training data, such as weights in a neural network. |
-| Hyperparameters | Settings chosen before or during training that control how the model learns, such as learning rate or tree depth. |
-| Loss function | A mathematical function that measures how far the model's predictions are from the correct answers during training. |
-| Optimization | The process of adjusting model parameters to reduce the loss and improve predictions. |
+| Model | A mathematical or computational system that learns patterns from data and <br>uses them to make predictions. |
+| Algorithm | The learning method used to train a model, such as a decision tree <br>or logistic regression. |
+| Model training | The process of feeding training data into an algorithm so that it can <br>learn patterns and relationships. |
+| Parameters | Internal values that the model learns from training data, such as <br>weights in a neural network. |
+| Hyperparameters | Settings chosen before or during training that control how the model learns, <br>such as learning rate or tree depth. |
+| Loss function | A mathematical function that measures how far the model's predictions <br>from the correct answers during training. |
+| Optimization | The process of adjusting model parameters to reduce the loss and <br>improve predictions. |
 
 
 ### Step 4. Model evaluation and assessment
@@ -342,7 +349,7 @@ For our cat-and-dog example, we can use the test dataset to check how many anima
 | F1-score | A metric that combines precision and recall into a single score. |
 | Confusion matrix | A table showing correct and incorrect predictions for each class. |
 | Generalization | The model's ability to perform well on new, previously unseen data. |
-| Overfitting | When a model learns the training data too closely, including noise, and performs poorly on new data. |
+| Overfitting | When a model learns the training data too closely, including noise, <br>and performs poorly on new data. |
 | Underfitting | When a model is too simple to capture important patterns in the training data. |
 
 
@@ -357,9 +364,9 @@ What if our model does not perform as well as we expected? Can we improve it? On
 | Concept | Short explanation |
 | :-----: | :---------------: |
 | Hyperparameter tuning | Finding suitable hyperparameter settings to improve model performance. |
-| Grid search | Trying all specified combinations of hyperparameter values to find a good configuration. |
+| Grid search | Trying all specified combinations of hyperparameter values to <br>find a good configuration. |
 | Random search | Trying randomly selected combinations of hyperparameter values. |
-| Cross-validation | Repeatedly training and validating a model on different subsets of the training data to obtain a more reliable performance estimate. |
+| Cross-validation | Repeatedly training and validating a model on different subsets of <br>the training data to obtain a more reliable performance estimate. |
 
 
 :::{note}
@@ -378,12 +385,12 @@ Once deployed, the model can receive new inputs and make predictions. This proce
 
 | Concept | Short explanation |
 | :-----: | :---------------: |
-| Model deployment | Making a trained model available in a real-world application or production environment. |
+| Model deployment | Making a trained model available in a real-world application or <br>production environment. |
 | Inference / Prediction | Using a trained model to generate predictions for new, previously unseen data. |
 | Model monitoring | Continuously tracking a deployed model's performance and reliability. |
-| Data drift | When the characteristics or distribution of incoming data change over time compared with the training data. |
-| Model retraining | Training the model again using new or updated data to maintain or improve its performance. |
-| Model improvement | Updating the model, its data, or its configuration to improve its performance over time. |
+| Data drift | When the characteristics or distribution of incoming data change <br>over time compared with the training data. |
+| Model retraining | Training the model again using new or updated data to maintain <br>or improve its performance. |
+| Model improvement | Updating the model, its data, or its configuration <br>to improve its performance over time. |
 
 
 ## ML Libraries
