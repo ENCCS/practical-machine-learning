@@ -31,7 +31,7 @@ By the end of the course, the participants will understand how the ML models are
 :maxdepth: 1
 
 episodes/01-intro-to-ML
-02-fundamentals-of-ML
+episodes/02-fundamentals-of-ML
 03-scientific-data-for-ML
 04-data-preparation-for-ML
 05-supervised-ML-classification
