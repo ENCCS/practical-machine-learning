@@ -403,8 +403,8 @@ Python has a rich ecosystem of open-source libraries supporting the entire ML (D
 - **PyTorch and TensorFlow**: Popular deep learning frameworks for building and training neural networks. Both support GPU acceleration and applications such as computer vision and natural language processing.
     - **Keras:** A high-level API for developing neural networks with a simple and user-friendly interface, commonly used with TensorFlow.
 - **XGBoost, LightGBM, and CatBoost**: High-performance gradient boosting libraries, particularly effective for structured and tabular data.
-- **Hugging Face Transformers**: Provides access to pretrained transformer models for natural language processing, computer vision, and generative AI.
-- **JAX**: Supports high-performance numerical computing, automatic differentiation, and accelerated machine learning research.
+- **Hugging Face Transformers**: Provides access to pretrained transformer models for NLP, CV, and generative AI.
+- **JAX**: Supports high-performance numerical computing, automatic differentiation, and accelerated ML research.
 
 
 :::{note}
@@ -416,8 +416,23 @@ It should be noted that the choice of libraries depends on the problem being add
 The following table summarizes the main categories of Python libraries in data science and ML/DL applications, along with representative packages and their applications.
 
 
-==one table here==
-
+| Task category | Representative libraries and frameworks |
+| :-----------: | :-------------------------------------: |
+| Data preprocessing and manipulation | [NumPy](https://numpy.org), [pandas](https://pandas.pydata.org), [SciPy](https://scipy.org), [Polars](https://docs.pola.rs) |
+| Data visualization and exploratory data analysis (EDA) | [Matplotlib](https://matplotlib.org/), [Seaborn](https://seaborn.pydata.org/), [Plotly](https://plotly.com/python/), [Bokeh](https://bokeh.org/), [Altair](https://altair-viz.github.io/index.html) |
+| Feature engineering and selection | [Scikit-learn](https://scikit-learn.org/stable/), [Feature-engine](https://feature-engine.trainindata.com/en/latest/), [Featuretools](https://docs.featuretools.com/en/v0.16.0/index.html) |
+| Classical ML | [Scikit-learn](https://scikit-learn.org/stable/), [XGBoost](https://xgboost.readthedocs.io/en/stable/#), [LightGBM](https://lightgbm.readthedocs.io/en/stable/), [CatBoost](https://catboost.ai/docs/en/), [Statsmodels](https://www.statsmodels.org/stable/index.html), [HDBSCAN](https://hdbscan.readthedocs.io/en/latest/index.html), [MLxtend](https://rasbt.github.io/mlxtend/) |
+| Statistical and Bayesian modeling | [Statsmodels](https://www.statsmodels.org/stable/index.html), [SciPy](https://scipy.org), [PyMC](https://www.pymc.io/index.html) |
+| Model interpretation and explainability | [SHAP (SHapley Additive exPlanations)](https://shap.readthedocs.io/en/latest/), [LIME (Local Interpretable Model-agnostic Explanation)](https://github.com/marcotcr/lime), [InterpretML](https://interpret.ml/docs/index.html) |
+| Hyperparameter optimization and AutoML | [Optuna](https://optuna.readthedocs.io/en/stable/), [Hyperopt](https://hyperopt.github.io/hyperopt/), [Auto-sklearn](https://automl.github.io/auto-sklearn/master/#), [TPOT](https://epistasislab.github.io/tpot/latest/), [FLAML](https://microsoft.github.io/FLAML/) |
+| Reinforcement learning | [Stable-Baselines3](https://stable-baselines3.readthedocs.io/en/master/), [Gymnasium](https://gymnasium.farama.org/index.html), [RLlib](https://docs.ray.io/en/latest/rllib/index.html) |
+| | |
+| DL frameworks | [PyTorch](https://pytorch.org), [TensorFlow](https://www.tensorflow.org), [Keras](https://keras.io), [fast.ai](https://www.fast.ai), [JAX](https://docs.jax.dev/en/latest/), [Flax](https://flax.readthedocs.io/en/stable/), [PaddlePaddle](https://www.paddlepaddle.org.cn/en/) |
+| Computer vision and image processing | [OpenCV](https://opencv.org), [Pillow](https://pillow.readthedocs.io/en/stable/), [scikit-image](https://scikit-image.org/), [torchvision](https://scikit-image.org/), [timm](https://timm.fast.ai/), [Albumentations](https://albumentations.ai/) |
+| Object detection and image segmentation | [Ultralytics (YOLO)](https://docs.ultralytics.com), [Detectron2](https://github.com/facebookresearch/detectron2), [MMDetection](https://github.com/open-mmlab/mmdetection), [MONAI](https://github.com/project-monai/monai) |
+| Natural Language Processing (NLP) | [NLTK](https://www.nltk.org), [spaCy](https://spacy.io), [Gensim](https://github.com/piskvorky/gensim), [Hugging Face Transformers](https://huggingface.co/docs/transformers/en/index), [Sentence Transformers](https://sbert.net) |
+| Time-series analysis and forecasting | [Statsmodels](https://www.statsmodels.org/stable/index.html), [sktime](https://github.com/sktime/sktime), [Darts](https://unit8co.github.io/darts/examples.html), [Prophet](https://github.com/meta/prophet) |
+| Audio and speech processing | [librosa](https://librosa.org/doc/latest/index.html), [torchaudio](https://docs.pytorch.org/audio/stable/index.html), [SpeechBrain](https://github.com/speechbrain/speechbrain) |
 
 
 
