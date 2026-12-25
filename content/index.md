@@ -34,7 +34,7 @@ episodes/01-intro-to-ML
 episodes/02-fundamentals-of-ML
 03-scientific-data-for-ML
 04-data-preparation-for-ML
-05-supervised-ML-classification
+episodes/05-supervised-ML-classification
 06-supervised-ML-regression
 07-unsupervised-ML-clustering
 08-unsupervised-ML-dimensionality-reduction
