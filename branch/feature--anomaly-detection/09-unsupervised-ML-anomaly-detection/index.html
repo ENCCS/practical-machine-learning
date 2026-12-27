@@ -1,0 +1,661 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unsupervised Learning (II): Anomaly Detection &mdash; Practical Machine Learning  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx_lesson.css?v=e9df6548" />
+      <link rel="stylesheet" type="text/css" href="../_static/term_role_formatting.css?v=4194e21c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx_rtd_theme_ext_color_contrast.css?v=01954304" />
+      <link rel="stylesheet" type="text/css" href="../_static/overrides.css?v=c88db32d" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=187304be"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=35a8b989"></script>
+      <script src="../_static/minipres.js?v=a0d29692"></script>
+      <script>let toggleHintShow = 'Click to show';</script>
+      <script>let toggleHintHide = 'Click to hide';</script>
+      <script>let toggleOpenOnPrint = 'true';</script>
+      <script src="../_static/togglebutton.js?v=b8b12719"></script>
+      <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex/" />
+    <link rel="search" title="Search" href="../search/" />
+    <link rel="next" title="Quick Reference" href="../quick-reference/" />
+    <link rel="prev" title="Unsupervised Learning (II): Dimensionality Reduction" href="../08-unsupervised-ML-dimensionality-reduction/" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../" class="icon icon-home">
+            Practical Machine Learning
+              <img src="../_static/ENCCS.jpg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search/" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Software setup</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../00-software-setup/">Setting Up Programming Environment</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Lesson episodes</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../01-intro-to-ML/">Introduction to Machine Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02-fundamentals-of-ML/">Fundamentals of Machine Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../03-scientific-data-for-ML/">Scientific Data for Machine Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../04-data-preparation-for-ML/">Data Preparation for Machine Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../05-supervised-ML-classification/">Supervised Learning (I): Classification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../06-supervised-ML-regression/">Supervised Learning (II): Regression</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../07-unsupervised-ML-clustering/">Unsupervised Learning (I): Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../08-unsupervised-ML-dimensionality-reduction/">Unsupervised Learning (II): Dimensionality Reduction</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Unsupervised Learning (II): Anomaly Detection</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#anomaly-detection">Anomaly Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#applications-of-anomaly-detection">Applications of Anomaly Detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#why-anomaly-detection-is-hard">Why Anomaly Detection Is Hard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#how-to-train-anomaly-detection">How to train Anomaly Detection?</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#statistical-methods">Statistical Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#z-score-and-modified-z-score">Z-score and Modified Z-score</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mahalanobis-distance-elliptic-envelope">Mahalanobis Distance (Elliptic Envelope)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gaussian-mixture-models-gmm">Gaussian Mixture Models (GMM)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#isolation-density-and-boundary-methods">Isolation, Density, and Boundary Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#isolation-forest">Isolation Forest</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#local-outlier-factor-lof">Local Outlier Factor (LOF)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#one-class-svm-and-knn-distance">One-Class SVM and kNN Distance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#comparing-the-methods">Comparing the Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#deep-learning-methods">Deep Learning Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#autoencoders-and-reconstruction-error">Autoencoders and Reconstruction Error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#patchcore-comparing-with-a-memory-of-normal-samples">PatchCore: Comparing with a Memory of Normal Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#evaluating-anomaly-detection-models">Evaluating Anomaly Detection Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#when-labels-exist">When Labels Exist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#choosing-a-threshold">Choosing a Threshold</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#when-labels-do-not-exist">When Labels Do Not Exist</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#comparison-of-methods">Comparison of Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#exercises">Exercises</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../quick-reference/">Quick Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guide/">Instructor’s guide</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://enccs.se/lessons/">All lessons</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://enccs.se/">ENCCS</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../">Practical Machine Learning</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Unsupervised Learning (II): Anomaly Detection</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/ENCCS/practical-machine-learning/blob/main/content/09-unsupervised-ML-anomaly-detection.md" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="unsupervised-learning-ii-anomaly-detection">
+<h1>Unsupervised Learning (II): Anomaly Detection<a class="headerlink" href="#unsupervised-learning-ii-anomaly-detection" title="Link to this heading"></a></h1>
+<div class="admonition-objectives objectives admonition" id="objectives-0">
+<p class="admonition-title">Objectives</p>
+<ul class="simple">
+<li><p>Explain what anomaly detection is and how it differs from clustering and classification.</p></li>
+<li><p>Understand the ideas behind statistical, distance-based, density-based, isolation-based, reconstruction-based, and memory-based methods.</p></li>
+<li><p>Apply representative anomaly detection algorithms to tabular data, including an autoencoder and a simplified PatchCore.</p></li>
+<li><p>Evaluate anomaly detection models when labels are available and when they are not.</p></li>
+<li><p>Explore real-world applications in science, engineering, and cybersecurity.</p></li>
+</ul>
+</div>
+<div class="admonition-instructor-note instructor-note admonition" id="instructor-note-0">
+<p class="admonition-title">Instructor note</p>
+<ul class="simple">
+<li><p>20 min teaching/demonstration</p></li>
+<li><p>20 min exercises (Penguins notebook and Wine notebook, sections 1-4)</p></li>
+<li><p>20 min exercises (Wine notebook, sections 5-7)</p></li>
+</ul>
+</div>
+<section id="anomaly-detection">
+<h2>Anomaly Detection<a class="headerlink" href="#anomaly-detection" title="Link to this heading"></a></h2>
+<p>Over the last two episodes, we addressed key challenges of unsupervised learning in high-dimensional data. We first used <strong>clustering</strong> to discover natural groups in unlabeled observations, and then applied <strong>dimensionality reduction</strong> to simplify complex feature spaces and make structure easier to interpret.</p>
+<p>In this episode, we shift focus from grouping typical patterns to detecting unusual ones. In many real-world settings, the most important observations are those that differ markedly from the majority. These observations are known as <strong>anomalies</strong>, <strong>outliers</strong>, or <strong>rare events</strong>.</p>
+<p><strong>Anomaly detection</strong> identifies observations that deviate from expected patterns, usually without labeled examples of the anomalies. A useful picture is an experienced quality inspector on a production line. After years of looking at normal products, something unfamiliar catches the inspector’s eye immediately, even a defect type that the inspector could not name. Anomaly detection tries to formalize this instinct: <strong>learn what normal looks like, and flag whatever does not fit</strong>.</p>
+<section id="applications-of-anomaly-detection">
+<h3>Applications of Anomaly Detection<a class="headerlink" href="#applications-of-anomaly-detection" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Scientific research</strong>: rare astronomical events, unusual biological measurements, experimental errors.</p></li>
+<li><p><strong>Industrial monitoring</strong>: equipment degradation, sensor failures, manufacturing defects.</p></li>
+<li><p><strong>Cybersecurity</strong>: suspicious network activity and intrusion detection.</p></li>
+<li><p><strong>Finance</strong>: fraud detection and risk monitoring.</p></li>
+<li><p><strong>Healthcare</strong>: abnormal physiological measurements.</p></li>
+</ul>
+</section>
+<section id="why-anomaly-detection-is-hard">
+<h3>Why Anomaly Detection Is Hard<a class="headerlink" href="#why-anomaly-detection-is-hard" title="Link to this heading"></a></h3>
+<p>Anomaly detection is difficult for two main reasons:</p>
+<ul class="simple">
+<li><p>Anomalies are <strong>rare</strong>, often less than 1% of the data. There are few examples to learn from, and a model that never flags anything can still reach a very high accuracy.</p></li>
+<li><p>Anomalies are <strong>open-ended</strong>. New failure modes appear over time, so a list of known anomaly types is never complete.</p></li>
+</ul>
+<p>Common types of anomalies:</p>
+<ul class="simple">
+<li><p><strong>Point anomaly</strong>: one unusual observation, for example a 40,000 USD card payment on an account that usually spends 50 USD.</p></li>
+<li><p><strong>Contextual anomaly</strong>: a value that is abnormal only in its context, for example 30 °C in January but not in July.</p></li>
+<li><p><strong>Collective anomaly</strong>: a group or sequence that is anomalous together, for example a flat-line segment in an ECG, or a burst of login attempts that indicates a password attack.</p></li>
+</ul>
+</section>
+<section id="how-to-train-anomaly-detection">
+<h3>How to train Anomaly Detection?<a class="headerlink" href="#how-to-train-anomaly-detection" title="Link to this heading"></a></h3>
+<p>An anomaly detection model can be trained in three ways, depending on what we know about the training data:</p>
+<ul class="simple">
+<li><p><strong>Unsupervised</strong>: the training data contains both normal samples and anomalies, but we do not know which is which. The model must be robust to anomalies in its training data.</p></li>
+<li><p><strong>Semi-supervised</strong> (also called <strong>novelty detection</strong>): the training data contains <strong>only normal samples</strong>. The model learns normality and then scores new data.</p></li>
+<li><p><strong>Supervised</strong>: labels for both normal samples and anomalies are available. This is ordinary classification, as in <a class="reference internal" href="../05-supervised-ML-classification/"><span class="std std-doc">Episode 5</span></a>. However, a classifier only learns the types of anomalies it was shown, so a new type of anomaly can easily be classified as normal. Labeled anomalies are therefore more often used to evaluate a model than to train it.</p></li>
+</ul>
+<p>Whenever we can collect a clean set of normal samples, the semi-supervised setting is usually the most reliable. In the Wine notebook, the same methods lose much of their accuracy when only 8 anomalies are mixed into 88 training samples.</p>
+</section>
+</section>
+<section id="statistical-methods">
+<h2>Statistical Methods<a class="headerlink" href="#statistical-methods" title="Link to this heading"></a></h2>
+<p>These methods are usually the most interpretable starting point. They work best when the data is low-dimensional and the distribution of the normal samples is not too irregular.</p>
+<section id="z-score-and-modified-z-score">
+<h3>Z-score and Modified Z-score<a class="headerlink" href="#z-score-and-modified-z-score" title="Link to this heading"></a></h3>
+<p>The <strong>z-score</strong> is a simple rule for one feature at a time: values far from the mean, for example more than 3 standard deviations away, are suspicious.</p>
+<p>Anomalies can distort the mean and the standard deviation that the z-score depends on. The <strong>modified z-score</strong> therefore uses the <strong>median</strong> and the <strong>median absolute deviation (MAD)</strong>, which are hardly affected by a few extreme values. A common rule is to flag values with a modified z-score above 3.5.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">modified_zscore</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">3.5</span><span class="p">):</span>
+    <span class="n">med</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">mad</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">med</span><span class="p">))</span>
+    <span class="c1"># 0.6745 rescales MAD to be comparable to the standard deviation</span>
+    <span class="n">scores</span> <span class="o">=</span> <span class="mf">0.6745</span> <span class="o">*</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">med</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">mad</span> <span class="o">+</span> <span class="mf">1e-9</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">threshold</span><span class="p">,</span> <span class="n">scores</span>
+</pre></div>
+</div>
+<p>For data with several features, we can calculate the modified z-score of each feature and use the largest one as the score of the sample. This is easy to explain (“the bill is unusually long”), but it cannot see a sample that has an unusual <strong>combination</strong> of normal values.</p>
+</section>
+<section id="mahalanobis-distance-elliptic-envelope">
+<h3>Mahalanobis Distance (Elliptic Envelope)<a class="headerlink" href="#mahalanobis-distance-elliptic-envelope" title="Link to this heading"></a></h3>
+<p>The <strong>Mahalanobis distance</strong> extends the z-score to several correlated features. It measures the distance to the center of the data, taking into account that the features vary together. A sample can therefore be unusual even when each of its features alone looks normal.</p>
+<p><code class="docutils literal notranslate"><span class="pre">EllipticEnvelope</span></code> fits an ellipse to the most central part of the data (a robust estimate that ignores the most extreme samples) and uses the Mahalanobis distance as the anomaly score.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.covariance</span><span class="w"> </span><span class="kn">import</span> <span class="n">EllipticEnvelope</span>
+
+<span class="n">ee</span> <span class="o">=</span> <span class="n">EllipticEnvelope</span><span class="p">(</span><span class="n">contamination</span><span class="o">=</span><span class="mf">0.02</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">ee</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">X_scaled</span><span class="p">)</span>  <span class="c1"># -1 anomaly, 1 normal</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="n">ee</span><span class="o">.</span><span class="n">mahalanobis</span><span class="p">(</span><span class="n">X_scaled</span><span class="p">)</span>  <span class="c1"># larger is more anomalous</span>
+</pre></div>
+</div>
+</section>
+<section id="gaussian-mixture-models-gmm">
+<h3>Gaussian Mixture Models (GMM)<a class="headerlink" href="#gaussian-mixture-models-gmm" title="Link to this heading"></a></h3>
+<p>The idea of GMM clustering is covered in <a class="reference internal" href="../07-unsupervised-ML-clustering/"><span class="std std-doc">Episode 7: Clustering</span></a>. For anomaly detection, we reuse the GMM as a <strong>density model</strong>: samples with a very low likelihood under the fitted mixture are treated as anomalies. Unlike a single ellipse, a GMM can describe normal data that consists of several groups.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.mixture</span><span class="w"> </span><span class="kn">import</span> <span class="n">GaussianMixture</span>
+
+<span class="n">gmm</span> <span class="o">=</span> <span class="n">GaussianMixture</span><span class="p">(</span><span class="n">n_components</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">covariance_type</span><span class="o">=</span><span class="s2">"full"</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">gmm</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_scaled</span><span class="p">)</span>
+<span class="n">log_likelihood</span> <span class="o">=</span> <span class="n">gmm</span><span class="o">.</span><span class="n">score_samples</span><span class="p">(</span><span class="n">X_scaled</span><span class="p">)</span>
+<span class="n">threshold</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">log_likelihood</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">anomalies</span> <span class="o">=</span> <span class="n">log_likelihood</span> <span class="o">&lt;</span> <span class="n">threshold</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="isolation-density-and-boundary-methods">
+<h2>Isolation, Density, and Boundary Methods<a class="headerlink" href="#isolation-density-and-boundary-methods" title="Link to this heading"></a></h2>
+<p>These methods avoid strict assumptions about the distribution of the data. Instead, they use random splits, neighborhoods, and decision boundaries. For tabular data, they are strong practical baselines.</p>
+<section id="isolation-forest">
+<h3>Isolation Forest<a class="headerlink" href="#isolation-forest" title="Link to this heading"></a></h3>
+<p><strong>Isolation Forest</strong> is often the first method to try in practice. It does not model the normal data at all. Instead, it builds many random trees, each splitting the data at random features and random values. An anomaly is usually isolated after <strong>only a few splits</strong>, while a normal sample in a dense region needs many. The average number of splits is turned into the anomaly score.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">IsolationForest</span>
+
+<span class="n">iso</span> <span class="o">=</span> <span class="n">IsolationForest</span><span class="p">(</span>
+    <span class="n">n_estimators</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span>
+    <span class="n">contamination</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+    <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">iso</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_scaled</span><span class="p">)</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">iso</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_scaled</span><span class="p">)</span>         <span class="c1"># -1 anomaly, 1 normal</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="o">-</span><span class="n">iso</span><span class="o">.</span><span class="n">score_samples</span><span class="p">(</span><span class="n">X_scaled</span><span class="p">)</span>  <span class="c1"># larger is more anomalous</span>
+</pre></div>
+</div>
+<p>Because each split uses only one randomly chosen feature, Isolation Forest can struggle when an anomaly differs from normal data in only one of many features. In the Penguins notebook, it finds Gentoo penguins easily but misses some Chinstrap penguins, which differ from the normal Adelie penguins mainly in bill length.</p>
+</section>
+<section id="local-outlier-factor-lof">
+<h3>Local Outlier Factor (LOF)<a class="headerlink" href="#local-outlier-factor-lof" title="Link to this heading"></a></h3>
+<p><strong>LOF</strong> is designed for <strong>local</strong> anomalies. It compares the density around each sample with the density around its <code class="docutils literal notranslate"><span class="pre">n_neighbors</span></code> nearest neighbors. A sample that lies in a sparser region than its neighbors gets a high score, even if the data as a whole has dense and sparse regions.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.neighbors</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocalOutlierFactor</span>
+
+<span class="n">lof</span> <span class="o">=</span> <span class="n">LocalOutlierFactor</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">contamination</span><span class="o">=</span><span class="mf">0.02</span><span class="p">)</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">lof</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">X_scaled</span><span class="p">)</span>        <span class="c1"># -1 anomaly, 1 normal</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="o">-</span><span class="n">lof</span><span class="o">.</span><span class="n">negative_outlier_factor_</span>    <span class="c1"># larger is more anomalous</span>
+</pre></div>
+</div>
+<p>By default, LOF can only score the data it was fitted on. To score <strong>new</strong> data, for example a test set, use <code class="docutils literal notranslate"><span class="pre">LocalOutlierFactor(novelty=True)</span></code> and then <code class="docutils literal notranslate"><span class="pre">-lof.score_samples(X_new)</span></code>.</p>
+</section>
+<section id="one-class-svm-and-knn-distance">
+<h3>One-Class SVM and kNN Distance<a class="headerlink" href="#one-class-svm-and-knn-distance" title="Link to this heading"></a></h3>
+<p><strong>One-Class SVM</strong> learns a flexible boundary around the normal samples and flags samples outside that boundary. It can describe complex shapes, but it is sensitive to its hyperparameters and slow on large datasets. Because it tries to enclose <em>all</em> training samples, anomalies in the training data pull the boundary outwards. It works best on clean, normal training data.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.svm</span><span class="w"> </span><span class="kn">import</span> <span class="n">OneClassSVM</span>
+
+<span class="n">ocsvm</span> <span class="o">=</span> <span class="n">OneClassSVM</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="s2">"rbf"</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="s2">"scale"</span><span class="p">)</span>
+<span class="n">ocsvm</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train_scaled</span><span class="p">)</span>                  <span class="c1"># ideally normal samples only</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">ocsvm</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test_scaled</span><span class="p">)</span>      <span class="c1"># -1 anomaly, 1 normal</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="o">-</span><span class="n">ocsvm</span><span class="o">.</span><span class="n">score_samples</span><span class="p">(</span><span class="n">X_test_scaled</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A simple companion baseline is the <strong>kNN distance</strong>: the anomaly score of a sample is its distance to its <em>k</em>-th nearest neighbor (or the average distance to its <em>k</em> nearest neighbors). Samples far away from all others get high scores. This idea is the core of PatchCore, which we discuss below.</p>
+</section>
+<section id="comparing-the-methods">
+<h3>Comparing the Methods<a class="headerlink" href="#comparing-the-methods" title="Link to this heading"></a></h3>
+<p>The figure below shows the four methods on three synthetic datasets with added random anomalies. Blue points are flagged as anomalies, orange points are predicted as normal, and the black line is the learned decision boundary (LOF has no boundary, because by default it only scores the training data).</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/9-anomaly_detection_comparison.png"><img alt="../_images/9-anomaly_detection_comparison.png" src="../_images/9-anomaly_detection_comparison.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Anomaly predictions of Elliptic Envelope, Isolation Forest, Local Outlier Factor, and One-Class SVM on three synthetic datasets. The number in each panel is the computing time.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Notice that Elliptic Envelope assumes a single elliptical group of normal samples. For the two clusters and the two moons, its ellipse also covers the empty space between the groups, so anomalies there are accepted as normal. The other methods can follow more complex shapes.</p>
+<div class="dropdown callout admonition" id="callout-0">
+<p class="admonition-title">Code to reproduce the comparison figure</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span><span class="o">,</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="o">,</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_blobs</span><span class="p">,</span> <span class="n">make_moons</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.covariance</span><span class="w"> </span><span class="kn">import</span> <span class="n">EllipticEnvelope</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">IsolationForest</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.neighbors</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocalOutlierFactor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.svm</span><span class="w"> </span><span class="kn">import</span> <span class="n">OneClassSVM</span>
+
+<span class="n">c</span><span class="p">,</span> <span class="n">rng</span> <span class="o">=</span> <span class="mf">0.08</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">RandomState</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+
+<span class="n">datasets</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"Blob"</span><span class="p">:</span> <span class="n">make_blobs</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="n">centers</span><span class="o">=</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]],</span> <span class="n">cluster_std</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span>
+    <span class="s2">"2 Clusters"</span><span class="p">:</span> <span class="n">make_blobs</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="n">centers</span><span class="o">=</span><span class="p">[[</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mi">2</span><span class="p">]],</span> <span class="n">cluster_std</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span>
+    <span class="s2">"2 Moons"</span><span class="p">:</span> <span class="mi">4</span><span class="o">*</span><span class="p">(</span><span class="n">make_moons</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="p">[</span><span class="mf">.5</span><span class="p">,</span><span class="mf">.25</span><span class="p">]),</span>
+<span class="p">}</span>
+
+<span class="n">models</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"Elliptic Envelope"</span><span class="p">:</span> <span class="n">EllipticEnvelope</span><span class="p">(</span><span class="n">contamination</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">),</span>
+    <span class="s2">"Isolation Forest"</span><span class="p">:</span> <span class="n">IsolationForest</span><span class="p">(</span><span class="n">contamination</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">),</span>
+    <span class="s2">"One-Class SVM"</span><span class="p">:</span> <span class="n">OneClassSVM</span><span class="p">(</span><span class="n">nu</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="s2">"scale"</span><span class="p">),</span>
+    <span class="s2">"Local Outlier Factor"</span><span class="p">:</span> <span class="n">LocalOutlierFactor</span><span class="p">(</span><span class="n">contamination</span><span class="o">=</span><span class="n">c</span><span class="p">),</span>
+<span class="p">}</span>
+
+<span class="n">xx</span><span class="p">,</span> <span class="n">yy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">7</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">150</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">7</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">150</span><span class="p">))</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">datasets</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">X</span><span class="p">,</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="mi">2</span><span class="p">))])</span>
+
+    <span class="k">for</span> <span class="n">col</span><span class="p">,</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">model</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">ax</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">col</span><span class="p">]</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+
+        <span class="n">y</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"Local Outlier Factor"</span> <span class="k">else</span> <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+        <span class="n">dt</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">t</span>
+
+        <span class="k">if</span> <span class="n">name</span> <span class="o">!=</span> <span class="s2">"Local Outlier Factor"</span><span class="p">:</span>
+            <span class="n">Z</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">xx</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">yy</span><span class="o">.</span><span class="n">ravel</span><span class="p">()])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">xx</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+            <span class="n">a</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="n">xx</span><span class="p">,</span> <span class="n">yy</span><span class="p">,</span> <span class="n">Z</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">colors</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">linewidths</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+        <span class="n">colors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="s2">"#377eb8"</span><span class="p">,</span> <span class="s2">"#ff7f00"</span><span class="p">])</span>
+        <span class="n">a</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span> <span class="n">X</span><span class="p">[:,</span><span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">colors</span><span class="p">[(</span><span class="n">y</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+
+        <span class="n">a</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">.98</span><span class="p">,</span> <span class="mf">.02</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">dt</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">s"</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">a</span><span class="o">.</span><span class="n">transAxes</span><span class="p">,</span>
+               <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">r</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="n">a</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">col</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="n">a</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">ds</span><span class="p">)</span>
+        <span class="n">a</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([]);</span> <span class="n">a</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([])</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s2">"Anomaly Detection Methods"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="deep-learning-methods">
+<h2>Deep Learning Methods<a class="headerlink" href="#deep-learning-methods" title="Link to this heading"></a></h2>
+<p>Neural networks become attractive when the data is large or complex, for example images, time series, or many correlated features. We look at two ideas: <strong>reconstruction</strong> with an autoencoder, and <strong>comparison with a memory of normal samples</strong> with PatchCore.</p>
+<section id="autoencoders-and-reconstruction-error">
+<h3>Autoencoders and Reconstruction Error<a class="headerlink" href="#autoencoders-and-reconstruction-error" title="Link to this heading"></a></h3>
+<p>An <strong>autoencoder</strong> is a neural network that is trained to reproduce its own input. It has three parts:</p>
+<ul class="simple">
+<li><p>The <strong>encoder</strong> compresses the input into a few numbers.</p></li>
+<li><p>The <strong>bottleneck</strong> (or <strong>latent space</strong>) holds this compressed description. It is deliberately smaller than the input, so the network cannot simply copy the data. It has to learn the main patterns.</p></li>
+<li><p>The <strong>decoder</strong> rebuilds the input from the compressed description.</p></li>
+</ul>
+<p>The network is trained by minimizing the difference between the input <em>x</em> and its reconstruction <em>x̂</em>. No labels are needed, because the input itself is the target.</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/9-autoencoder-architecture.png"><img alt="../_images/9-autoencoder-architecture.png" src="../_images/9-autoencoder-architecture.png" style="width: 80%;" />
+</a>
+</figure>
+<p><strong>Why does this detect anomalies?</strong> If the autoencoder is trained only on normal samples, it learns to rebuild normal patterns well. An anomaly does not follow these patterns, so it is rebuilt poorly. The <strong>reconstruction error</strong> is therefore the anomaly score:</p>
+<div class="math notranslate nohighlight">
+\[\text{anomaly score}(x) = \frac{1}{d} \sum_{j=1}^{d} \left(x_j - \hat{x}_j\right)^2\]</div>
+<p>where <em>d</em> is the number of features. A useful extra: the error of each single feature shows <strong>which features</strong> the model could not rebuild, and therefore helps to explain why a sample was flagged.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Autoencoder</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_dim</span><span class="p">,</span> <span class="n">latent_dim</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">encoder</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">input_dim</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">latent_dim</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">decoder</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">latent_dim</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">input_dim</span><span class="p">),</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">decoder</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">encoder</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+
+
+<span class="c1"># train on normal samples only</span>
+<span class="n">X_train</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">X_train_scaled</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">Autoencoder</span><span class="p">(</span><span class="n">input_dim</span><span class="o">=</span><span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+<span class="n">loss_fn</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">MSELoss</span><span class="p">()</span>
+
+<span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">300</span><span class="p">):</span>
+    <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">model</span><span class="p">(</span><span class="n">X_train</span><span class="p">),</span> <span class="n">X_train</span><span class="p">)</span>  <span class="c1"># the target is the input itself</span>
+    <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+    <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+
+<span class="c1"># score new data</span>
+<span class="n">X_test</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">X_test_scaled</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">errors</span> <span class="o">=</span> <span class="p">(</span><span class="n">model</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span> <span class="o">-</span> <span class="n">X_test</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>  <span class="c1"># error per sample and feature</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="n">errors</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>                 <span class="c1"># larger is more anomalous</span>
+</pre></div>
+</div>
+</section>
+<section id="patchcore-comparing-with-a-memory-of-normal-samples">
+<h3>PatchCore: Comparing with a Memory of Normal Samples<a class="headerlink" href="#patchcore-comparing-with-a-memory-of-normal-samples" title="Link to this heading"></a></h3>
+<p><strong>PatchCore</strong> (<a class="reference external" href="https://arxiv.org/abs/2106.08265">Roth et al., 2022</a>) was developed to find defects in industrial products, but its central idea works for any kind of data: <strong>store what normal looks like, and measure how far a new sample is from it</strong>. In other words, PatchCore is a nearest-neighbor method in a well-chosen feature space.</p>
+<p>PatchCore works in four steps:</p>
+<ol class="arabic simple">
+<li><p><strong>Describe each sample with a feature vector.</strong> For tabular data, this is simply the row of standardized features. For complex data, a pretrained neural network can turn each sample into a feature vector.</p></li>
+<li><p><strong>Build a memory bank.</strong> The feature vectors of all <strong>normal</strong> training samples are stored in a memory bank.</p></li>
+<li><p><strong>Reduce the memory bank with a coreset.</strong> With many training samples, the memory bank becomes large and slow to search, and many stored samples are nearly identical. <strong>Coreset sampling</strong> keeps a small subset that still covers all normal patterns (see below).</p></li>
+<li><p><strong>Score new samples.</strong> For a new sample, PatchCore finds the distance to the <strong>nearest</strong> sample in the memory bank. If even the nearest normal sample is far away, the new sample is suspicious. Comparing the new sample with its nearest neighbor feature by feature shows <em>which features</em> make it unusual.</p></li>
+</ol>
+<p>Note that “training” PatchCore does not involve gradient descent. It consists only of building the memory bank.</p>
+<p><strong>Coreset sampling</strong> uses a greedy farthest-point algorithm (also called <em>k-center greedy</em>):</p>
+<ol class="arabic simple">
+<li><p>Start with one randomly chosen normal sample.</p></li>
+<li><p>For every sample, compute the distance to the nearest sample that has already been selected.</p></li>
+<li><p>Add the sample with the <strong>largest</strong> of these distances, the one that is currently worst represented.</p></li>
+<li><p>Repeat steps 2 and 3 until the memory bank has the desired size.</p></li>
+</ol>
+<p>The result is a set of samples that is spread over the whole normal data, without many near-duplicates.</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../_images/9-patchcore-memory-bank.png"><img alt="../_images/9-patchcore-memory-bank.png" src="../_images/9-patchcore-memory-bank.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">PatchCore in three steps. (1) The normal training samples. (2) Coreset sampling keeps a small subset of the samples that still covers the whole normal region. (3) A new sample is scored by its distance <em>d</em> to the nearest sample in the memory bank. New normal samples are close to the memory bank, anomalies are far away.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.neighbors</span><span class="w"> </span><span class="kn">import</span> <span class="n">NearestNeighbors</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">select_coreset</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">ratio</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">):</span>
+    <span class="n">n_select</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="o">*</span> <span class="n">ratio</span><span class="p">))</span>
+    <span class="n">selected</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">))]</span>
+    <span class="n">distance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">X</span> <span class="o">-</span> <span class="n">X</span><span class="p">[</span><span class="n">selected</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">selected</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">n_select</span><span class="p">:</span>
+        <span class="n">farthest</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">distance</span><span class="o">.</span><span class="n">argmax</span><span class="p">())</span>  <span class="c1"># the worst represented sample</span>
+        <span class="n">selected</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">farthest</span><span class="p">)</span>
+        <span class="n">distance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">distance</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">X</span> <span class="o">-</span> <span class="n">X</span><span class="p">[</span><span class="n">farthest</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">selected</span>
+
+
+<span class="c1"># 1. build the memory bank from normal training samples</span>
+<span class="n">memory_bank</span> <span class="o">=</span> <span class="n">X_train_scaled</span><span class="p">[</span><span class="n">select_coreset</span><span class="p">(</span><span class="n">X_train_scaled</span><span class="p">,</span> <span class="n">ratio</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)]</span>
+
+<span class="c1"># 2. score new samples: average distance to the 3 nearest samples in the memory bank</span>
+<span class="n">knn</span> <span class="o">=</span> <span class="n">NearestNeighbors</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">memory_bank</span><span class="p">)</span>
+<span class="n">distances</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">knn</span><span class="o">.</span><span class="n">kneighbors</span><span class="p">(</span><span class="n">X_test_scaled</span><span class="p">)</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="n">distances</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># larger is more anomalous</span>
+</pre></div>
+</div>
+<p>The original PatchCore uses the distance to the single nearest sample. Averaging over a few neighbors makes the score more stable on small datasets.</p>
+<p>Practical notes:</p>
+<ul class="simple">
+<li><p><strong>The feature space is everything.</strong> All features count equally in the distance, so they must be standardized, and irrelevant features add noise. In the Wine notebook, our simple version performs about as well as the autoencoder, but not better than Isolation Forest.</p></li>
+<li><p><strong>The memory bank must be clean.</strong> An anomaly in the training data becomes part of “normal” and hides similar anomalies.</p></li>
+<li><p><strong>Memory size is a trade-off.</strong> A larger memory bank covers normal variation better, but is slower and needs more memory.</p></li>
+</ul>
+</section>
+</section>
+<section id="evaluating-anomaly-detection-models">
+<h2>Evaluating Anomaly Detection Models<a class="headerlink" href="#evaluating-anomaly-detection-models" title="Link to this heading"></a></h2>
+<section id="when-labels-exist">
+<h3>When Labels Exist<a class="headerlink" href="#when-labels-exist" title="Link to this heading"></a></h3>
+<p>Labels are rarely available for training, but often for a small evaluation set. Because anomalies are rare, <strong>accuracy is misleading</strong>: in the Penguins notebook, a detector that never flags anything is 93.6% accurate. Use these metrics instead:</p>
+<ul class="simple">
+<li><p><strong>Precision</strong>: among the flagged samples, how many are true anomalies?</p></li>
+<li><p><strong>Recall</strong>: among the true anomalies, how many did we flag?</p></li>
+<li><p><strong>F1-score</strong>: a balance between precision and recall, for a chosen threshold.</p></li>
+<li><p><strong>ROC-AUC</strong>: if we pick one random anomaly and one random normal sample, how often does the anomaly get the higher score? It does not depend on a threshold. A random detector scores 0.5.</p></li>
+<li><p><strong>PR-AUC</strong> (average precision): summarizes precision and recall over all thresholds. A random detector scores the fraction of anomalies, so this metric is much stricter when anomalies are rare.</p></li>
+</ul>
+<p>ROC-AUC can look optimistic for rare anomalies. In the Penguins notebook, One-Class SVM has a ROC-AUC of 0.91, but only 5 of the 10 penguins it ranks highest are true anomalies, and its PR-AUC is only 0.39.</p>
+</section>
+<section id="choosing-a-threshold">
+<h3>Choosing a Threshold<a class="headerlink" href="#choosing-a-threshold" title="Link to this heading"></a></h3>
+<p>An anomaly score must be turned into a decision. There is no universally correct threshold: it depends on the cost of a missed anomaly compared with the cost of a false alarm.</p>
+<ul class="simple">
+<li><p>A <strong>lower threshold</strong> finds more anomalies (higher recall), but gives more false alarms (lower precision).</p></li>
+<li><p>A <strong>higher threshold</strong> gives fewer false alarms, but misses more anomalies.</p></li>
+</ul>
+<p>In practice, the threshold is often set by an <strong>alert budget</strong>: how many samples can be checked by hand? For example, if a laboratory can re-check 10 bottles of wine per day, we flag the 10 wines with the highest score. A smoke detector faces the same trade-off: if it is too sensitive, it goes off every time someone makes toast; if it is not sensitive enough, it misses a real fire.</p>
+</section>
+<section id="when-labels-do-not-exist">
+<h3>When Labels Do Not Exist<a class="headerlink" href="#when-labels-do-not-exist" title="Link to this heading"></a></h3>
+<p>Without labels, combine several indirect checks rather than relying on a single metric:</p>
+<ul class="simple">
+<li><p><strong>Score distribution and flagged fraction</strong>: inspect the score histogram and check that the fraction of flagged samples is plausible for the domain.</p></li>
+<li><p><strong>Agreement across methods</strong>: samples flagged by several different methods, for example Isolation Forest, LOF and Elliptic Envelope, are the best candidates to inspect first.</p></li>
+<li><p><strong>Stability</strong>: retrain with different random seeds or data subsets; a reliable model gives a similar ranking.</p></li>
+<li><p><strong>Explanation</strong>: compare the flagged samples with normal samples feature by feature, for example with the per-feature z-score, the reconstruction error of each feature, or the difference to the nearest normal sample. Do the differences make sense?</p></li>
+<li><p><strong>Expert review</strong>: let domain experts inspect the highest-ranked samples.</p></li>
+</ul>
+<p>If possible, insert synthetic anomalies or use known historical incidents as weak labels to test the models before using them in practice.</p>
+</section>
+</section>
+<section id="comparison-of-methods">
+<h2>Comparison of Methods<a class="headerlink" href="#comparison-of-methods" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Strengths</p></th>
+<th class="head"><p>Limitations</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Modified z-score</p></td>
+<td><p>Statistical</p></td>
+<td><p>Very simple and easy to explain</p></td>
+<td><p>Looks at one feature at a time</p></td>
+</tr>
+<tr class="row-odd"><td><p>Elliptic Envelope</p></td>
+<td><p>Statistical</p></td>
+<td><p>Uses correlations, robust to anomalies in the training data</p></td>
+<td><p>Assumes one elliptical group of normal samples</p></td>
+</tr>
+<tr class="row-even"><td><p>GMM</p></td>
+<td><p>Statistical (density)</p></td>
+<td><p>Handles several groups of normal samples</p></td>
+<td><p>Number of components must be chosen</p></td>
+</tr>
+<tr class="row-odd"><td><p>Isolation Forest</p></td>
+<td><p>Isolation-based</p></td>
+<td><p>Fast, scalable, few assumptions</p></td>
+<td><p>Can miss anomalies that differ in only one feature</p></td>
+</tr>
+<tr class="row-even"><td><p>LOF</p></td>
+<td><p>Density-based</p></td>
+<td><p>Finds local anomalies</p></td>
+<td><p>Sensitive to <code class="docutils literal notranslate"><span class="pre">n_neighbors</span></code> and to anomalies in the training data</p></td>
+</tr>
+<tr class="row-odd"><td><p>DBSCAN</p></td>
+<td><p>Density-based</p></td>
+<td><p>Marks noise points naturally (<a class="reference internal" href="../07-unsupervised-ML-clustering/"><span class="std std-doc">Episode 7</span></a>)</p></td>
+<td><p>Sensitive to <code class="docutils literal notranslate"><span class="pre">eps</span></code> and <code class="docutils literal notranslate"><span class="pre">min_samples</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>One-Class SVM</p></td>
+<td><p>Boundary-based</p></td>
+<td><p>Flexible boundaries</p></td>
+<td><p>Sensitive to hyperparameters and to anomalies in the training data, slow on large data</p></td>
+</tr>
+<tr class="row-odd"><td><p>Autoencoder</p></td>
+<td><p>Reconstruction-based</p></td>
+<td><p>Handles large and complex data, explains per feature</p></td>
+<td><p>Needs enough data, careful training, and clean training data</p></td>
+</tr>
+<tr class="row-even"><td><p>PatchCore</p></td>
+<td><p>Memory-based (nearest neighbor)</p></td>
+<td><p>Simple idea, no gradient training, explains per feature</p></td>
+<td><p>Depends on a good feature space, memory and runtime grow with the memory bank</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Link to this heading"></a></h2>
+<div class="admonition-finding-unusual-penguins exercise important admonition" id="exercise-0">
+<p class="admonition-title">Finding unusual penguins</p>
+<p>In this exercise (code examples are available in the <a class="reference internal" href="../jupyter-notebooks/9-ML-Anomaly-Detection-Penguins/"><span class="std std-doc">Jupyter Notebook</span></a>), we will</p>
+<ul class="simple">
+<li><p>Hide a few Gentoo and Chinstrap penguins among Adelie penguins, and try to find them without using the species labels.</p></li>
+<li><p>Compare the modified z-score with Elliptic Envelope, Isolation Forest, LOF, and One-Class SVM.</p></li>
+<li><p>Evaluate the detectors with precision, recall, ROC-AUC, and PR-AUC, and choose a threshold.</p></li>
+</ul>
+</div>
+<div class="admonition-finding-unusual-wines exercise important admonition" id="exercise-1">
+<p class="admonition-title">Finding unusual wines</p>
+<p>In this exercise (code examples and solutions are available in the <a class="reference internal" href="../jupyter-notebooks/9-ML-Anomaly-Detection-Wine/"><span class="std std-doc">Jupyter Notebook</span></a>), we will</p>
+<ul class="simple">
+<li><p>Apply the same detectors to the Wine dataset, which has 13 features.</p></li>
+<li><p>Compare training on normal samples only with training on data that contains some anomalies.</p></li>
+<li><p>(Advanced) Build an autoencoder with PyTorch, and a simple version of PatchCore for tabular data.</p></li>
+<li><p>(Advanced) Compare all seven methods, and find out which features made a wine unusual.</p></li>
+</ul>
+</div>
+<div class="admonition-keypoints keypoints admonition" id="keypoints-0">
+<p class="admonition-title">Keypoints</p>
+<ul class="simple">
+<li><p>Anomaly detection finds rare or unusual observations, usually without labeled anomalies.</p></li>
+<li><p>Train on clean, normal data whenever possible. Anomalies in the training data can hide similar anomalies.</p></li>
+<li><p>Start with a simple baseline. Isolation Forest and Elliptic Envelope are often strong for tabular data.</p></li>
+<li><p>Autoencoders flag samples that they cannot rebuild well. PatchCore flags samples that are far from every stored normal sample.</p></li>
+<li><p>Accuracy is misleading for rare anomalies. Use precision, recall, and PR-AUC, and choose the threshold from the cost of false alarms and missed anomalies.</p></li>
+<li><p>No single anomaly detection method works best for every application.</p></li>
+</ul>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://scikit-learn.org/stable/modules/outlier_detection.html">Novelty and Outlier Detection</a> in the scikit-learn documentation.</p></li>
+<li><p>Roth et al., <a class="reference external" href="https://arxiv.org/abs/2106.08265">Towards Total Recall in Industrial Anomaly Detection</a>, CVPR 2022: the PatchCore paper.</p></li>
+<li><p><a class="reference external" href="https://github.com/open-edge-platform/anomalib">anomalib</a>: a library of anomaly detection methods for images, including PatchCore.</p></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../08-unsupervised-ML-dimensionality-reduction/" class="btn btn-neutral float-left" title="Unsupervised Learning (II): Dimensionality Reduction" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../quick-reference/" class="btn btn-neutral float-right" title="Quick Reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, The contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

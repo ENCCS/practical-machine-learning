@@ -1,0 +1,362 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Setting Up Programming Environment &mdash; Practical Machine Learning  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_lesson.css?v=e9df6548" />
+      <link rel="stylesheet" type="text/css" href="../../_static/term_role_formatting.css?v=4194e21c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_rtd_theme_ext_color_contrast.css?v=01954304" />
+      <link rel="stylesheet" type="text/css" href="../../_static/overrides.css?v=c88db32d" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=187304be"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=35a8b989"></script>
+      <script src="../../_static/minipres.js?v=a0d29692"></script>
+      <script>let toggleHintShow = 'Click to show';</script>
+      <script>let toggleHintHide = 'Click to hide';</script>
+      <script>let toggleOpenOnPrint = 'true';</script>
+      <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+      <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex/" />
+    <link rel="search" title="Search" href="../../search/" />
+    <link rel="next" title="Introduction to Machine Learning" href="../01-intro-to-ML/" />
+    <link rel="prev" title="Practical Machine Learning" href="../../" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../" class="icon icon-home">
+            Practical Machine Learning
+              <img src="../../_static/ENCCS.jpg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search/" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Software setup</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Setting Up Programming Environment</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#using-a-personal-computer">1. Using a Personal Computer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#using-conda-miniforge">1.1 Using conda/miniforge</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#installing-miniforge">Installing miniforge</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#configuring-programming-environment">Configuring programming environment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#verifying-programming-environment">Verifying programming environment</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#installing-python-packages-using-pip">1.2 Installing Python packages using pip</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#install-python-3-11">Install Python 3.11</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#creating-a-dedicated-python-environment">Creating a dedicated Python environment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#activating-python-environment">Activating Python environment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#installing-required-python-packages">Installing required Python packages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#verifying-python-environment">Verifying Python environment</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#using-google-colab">2. Using Google Colab</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#opening-jupyter-notebooks-in-google-colab">2.1 Opening jupyter notebooks in Google Colab</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#connecting-to-a-hosted-runtime">2.2 Connecting to a hosted runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#run-the-code">2.3 Run the code</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Lesson episodes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../01-intro-to-ML/">Introduction to Machine Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02-fundamentals-of-ML/">Fundamentals of Machine Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../03-scientific-data-for-ML/">Scientific Data for Machine Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../04-data-preparation-for-ML/">Data Preparation for Machine Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../05-supervised-ML-classification/">Supervised Learning (I): Classification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../06-supervised-ML-regression/">Supervised Learning (II): Regression</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../07-unsupervised-ML-clustering/">Unsupervised Learning (I): Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../08-unsupervised-ML-dimensionality-reduction/">Unsupervised Learning (II): Dimensionality Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../09-unsupervised-ML-anomaly-detection/">Unsupervised Learning (II): Anomaly Detection</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-reference/">Quick Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guide/">Instructor’s guide</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://enccs.se/lessons/">All lessons</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://enccs.se/">ENCCS</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../">Practical Machine Learning</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Setting Up Programming Environment</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/ENCCS/practical-machine-learning/blob/main/content/episodes/00-software-setup.md" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="setting-up-programming-environment">
+<h1>Setting Up Programming Environment<a class="headerlink" href="#setting-up-programming-environment" title="Link to this heading"></a></h1>
+<p>This episode explains how to set up a Python programming environment for the <strong>Practical Machine Learning</strong> course.</p>
+<ul class="simple">
+<li><p>We provide two installation options for users of macOS and Windows 10/11, allowing you to choose the approach that best suits your needs and preferences.</p></li>
+<li><p>Alternatively, if you prefer not to install Python or configure a local environment, you can use <a class="reference external" href="https://colab.research.google.com/">Google Colab</a> to run the course notebooks directly in your web browser.</p></li>
+</ul>
+<section id="using-a-personal-computer">
+<h2>1. Using a Personal Computer<a class="headerlink" href="#using-a-personal-computer" title="Link to this heading"></a></h2>
+<p>The instructions below are primarily intended for macOS and Windows 10/11 users and provide two installation options: <strong>Conda/Miniforge</strong>, recommended for those who want an environment manager to handle Python versions and packages, and <strong>Python</strong> + <strong>pip</strong>, recommended for those who already have Python installed or prefer the standard Python package management workflow. Both approaches install the same libraries and support running the course’s Jupyter notebooks.</p>
+<section id="using-conda-miniforge">
+<h3>1.1 Using conda/miniforge<a class="headerlink" href="#using-conda-miniforge" title="Link to this heading"></a></h3>
+<p>If you prefer to use Conda, you can install Miniforge or Anaconda to manage Python installations, programming environments, and packages required for this course. Conda allows you to create isolated programming environments, making it easier to manage dependencies and avoid conflicts between different projects or courses.</p>
+<p>This approach is suitable for both Windows and macOS users. The main difference between the two operating systems is how the Conda terminal is accessed and how the programming environment is activated. Once the environment is activated, the package installation commands are the same on both platforms.</p>
+<section id="installing-miniforge">
+<h4>Installing miniforge<a class="headerlink" href="#installing-miniforge" title="Link to this heading"></a></h4>
+<p>If you already have a preferred way to manage Python versions and libraries, you can stick to that. Otherwise, we recommend you to install Python3 and all required libraries using <a class="reference external" href="https://conda-forge.org/download/">Miniforge</a>, a free minimal installer for the package, dependency, and environment manager <a class="reference external" href="https://docs.conda.io/en/latest/index.html">Conda</a>.</p>
+<ul class="simple">
+<li><p>Please follow the <a class="reference external" href="https://conda-forge.org/download/">installation instructions</a> to install Miniforge.</p></li>
+<li><p>After installation, verify that Conda is installed correctly by running:</p></li>
+</ul>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>conda<span class="w"> </span>--version
+<span class="gp"># </span>Example<span class="w"> </span>output:<span class="w"> </span>conda<span class="w"> </span><span class="m">24</span>.11.2
+</pre></div>
+</div>
+</section>
+<section id="configuring-programming-environment">
+<h4>Configuring programming environment<a class="headerlink" href="#configuring-programming-environment" title="Link to this heading"></a></h4>
+<p>With Conda installed, open the <strong>Anaconda Prompt</strong> and run the commands below to create a Python environment named <code class="docutils literal notranslate"><span class="pre">practical_machine_learning</span></code>, activate it, and install the required packages and libraries.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>practical_machine_learning<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11<span class="w"> </span>-y
+
+<span class="gp">$ </span>conda<span class="w"> </span>activate<span class="w"> </span>practical_machine_learning
+
+<span class="gp">$ </span>conda<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>numpy<span class="w"> </span>pandas<span class="w"> </span>scipy<span class="w"> </span>matplotlib<span class="w"> </span>seaborn<span class="w"> </span>scikit-learn<span class="w"> </span>keras<span class="w"> </span>tensorflow<span class="w"> </span>umap-learn<span class="w"> </span>jupyter<span class="w"> </span>jupyterlab
+
+<span class="gp">$ </span>conda<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>pytorch<span class="w"> </span>cpuonly<span class="w"> </span>-c<span class="w"> </span>pytorch
+</pre></div>
+</div>
+</section>
+<section id="verifying-programming-environment">
+<h4>Verifying programming environment<a class="headerlink" href="#verifying-programming-environment" title="Link to this heading"></a></h4>
+<p>Once the programming environment has been set up, open a new <strong>Anaconda Prompt</strong> (or terminal). Before running the course examples, activate the programming environment and execute the Python verification script <a class="reference external" href="#"><span class="xref myst">verify_environment.py</span></a> to check that all required packages have been installed correctly and that the environment is working as expected.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>conda<span class="w"> </span>activate<span class="w"> </span>practical_machine_learning
+<span class="gp">$ </span>python<span class="w"> </span>verify-environment.py
+</pre></div>
+</div>
+<p>You should see output similar to the figure below. Note that the exact package versions may vary depending on when the packages were installed.</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../../_images/verify-environment.png"><img alt="../../_images/verify-environment.png" src="../../_images/verify-environment.png" style="width: 80%;" />
+</a>
+</figure>
+<div style="margin-bottom: 2em;"></div>
+<p>If the script runs without errors and all required packages are successfully verified, your programming environment is correctly configured and ready for use.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Remember to activate your programming environment before running any code examples. This ensures that the correct Python version and all required packages are available. If you forget to activate the environment, you may encounter errors or issues with missing packages.</p>
+</div>
+</section>
+</section>
+<section id="installing-python-packages-using-pip">
+<h3>1.2 Installing Python packages using pip<a class="headerlink" href="#installing-python-packages-using-pip" title="Link to this heading"></a></h3>
+<p>If you prefer not to use Conda, you can install Python directly and use <strong>pip</strong> to manage the packages required for this course. Python includes a built-in module called <code class="docutils literal notranslate"><span class="pre">venv</span></code>, which allows you to create isolated programming environments for individual projects or courses.</p>
+<p>This approach is suitable for both Windows and macOS users. The main difference between the two operating systems is how Python is invoked and how the programming environment is activated.</p>
+<section id="install-python-3-11">
+<h4>Install Python 3.11<a class="headerlink" href="#install-python-3-11" title="Link to this heading"></a></h4>
+<p>First, install Python 3.11 on your computer.</p>
+<ul class="simple">
+<li><p>Windows users:</p>
+<ul>
+<li><p>Visit the <a class="reference external" href="https://www.python.org/downloads/windows/">official Python downloads page</a>.</p></li>
+<li><p>Download the Python 3.11 installer (64-bit).</p></li>
+<li><p>Run the installer.</p></li>
+<li><p>Make sure to select <strong>Add python.exe to PATH</strong> during installation.</p></li>
+<li><p>Complete the installation.</p></li>
+<li><p>Open PowerShell or Command Prompt and verify installation: <code class="docutils literal notranslate"><span class="pre">py</span> <span class="pre">--version</span></code>.</p>
+<ul>
+<li><p>You should see a Python 3.11 version number.</p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>macOS users:</p>
+<ul>
+<li><p>Visit the <a class="reference external" href="https://www.python.org/downloads/macos/">official Python downloads page</a>.</p></li>
+<li><p>Download the Python 3.11 installer for macOS.</p></li>
+<li><p>Open the downloaded .pkg file and follow the installation instructions.</p></li>
+<li><p>Open Terminal and verify the installation: <code class="docutils literal notranslate"><span class="pre">python3.11</span> <span class="pre">--version</span></code></p>
+<ul>
+<li><p>You should see a Python 3.11 version number.</p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="creating-a-dedicated-python-environment">
+<h4>Creating a dedicated Python environment<a class="headerlink" href="#creating-a-dedicated-python-environment" title="Link to this heading"></a></h4>
+<p>We recommend creating a separate programming environment for this course. This keeps the required packages isolated from other Python projects on your computer and helps avoid dependency conflicts.</p>
+<p>First, create a directory for the course:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mkdir<span class="w"> </span>practical-machine-learning
+
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>practical-machine-learning
+</pre></div>
+</div>
+<p>Create a virtual environment named <code class="docutils literal notranslate"><span class="pre">.venv</span></code>.</p>
+<ul class="simple">
+<li><p>Windows users (PowerShell or Command Prompt): <code class="docutils literal notranslate"><span class="pre">py</span> <span class="pre">-3.11</span> <span class="pre">-m</span> <span class="pre">venv</span> <span class="pre">.venv</span></code></p></li>
+<li><p>macOS users (Terminal): <code class="docutils literal notranslate"><span class="pre">python3.11</span> <span class="pre">-m</span> <span class="pre">venv</span> <span class="pre">.venv</span></code></p></li>
+</ul>
+<p>This creates a <code class="docutils literal notranslate"><span class="pre">.venv</span></code> directory containing an independent Python installation and the tools needed to manage packages for the course.</p>
+</section>
+<section id="activating-python-environment">
+<h4>Activating Python environment<a class="headerlink" href="#activating-python-environment" title="Link to this heading"></a></h4>
+<p>Before installing packages, activate the newly created environment.</p>
+<ul class="simple">
+<li><p>Windows users (PowerShell): <code class="docutils literal notranslate"><span class="pre">.venv\Scripts\Activate.ps1</span></code></p>
+<ul>
+<li><p>If PowerShell prevents script execution, you can temporarily allow activation scripts in the current terminal session:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">Set-ExecutionPolicy</span> <span class="pre">-Scope</span> <span class="pre">Process</span> <span class="pre">-ExecutionPolicy</span> <span class="pre">Bypass</span></code></p></li>
+<li><p>Then activate the environment again.</p></li>
+</ul>
+</li>
+<li><p>Alternatively, in Command Prompt, use: <code class="docutils literal notranslate"><span class="pre">$</span> <span class="pre">.venv\Scripts\activate.bat</span></code></p></li>
+</ul>
+</li>
+<li><p>macOS users: <code class="docutils literal notranslate"><span class="pre">$</span> <span class="pre">source</span> <span class="pre">.venv/bin/activate</span></code></p></li>
+</ul>
+<p>After activation, you should see (<code class="docutils literal notranslate"><span class="pre">.venv</span></code>) at the beginning of your terminal prompt. This indicates that the course environment is active.</p>
+</section>
+<section id="installing-required-python-packages">
+<h4>Installing required Python packages<a class="headerlink" href="#installing-required-python-packages" title="Link to this heading"></a></h4>
+<p>First, upgrade pip to the latest available version:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip<span class="sb">`</span>
+</pre></div>
+</div>
+<p>Next, install packages and libraries required for the course:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>numpy<span class="w"> </span>pandas<span class="w"> </span>scipy<span class="w"> </span>matplotlib<span class="w"> </span>seaborn<span class="w"> </span>scikit-learn<span class="w"> </span>keras<span class="w"> </span>tensorflow<span class="w"> </span>umap-learn<span class="w"> </span>jupyter<span class="w"> </span>jupyterlab<span class="sb">`</span>
+</pre></div>
+</div>
+<p>Install PyTorch and its associated packages:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>torch
+</pre></div>
+</div>
+<p>These commands work on both Windows and macOS. The appropriate compatible package distributions are selected by pip.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Note: The PyTorch command installs the standard pip distribution.</p>
+<ul class="simple">
+<li><p>On Apple Silicon Macs, PyTorch can also use Apple’s Metal Performance Shaders (MPS) backend when supported.</p></li>
+<li><p>On Windows, the default installation is configured for CPU execution.</p>
+<ul>
+<li><p>If your computer has a compatible NVIDIA GPU, follow the <a class="reference external" href="https://pytorch.org/get-started/locally/">official PyTorch installation instructions</a> to install a CUDA-enabled version for GPU acceleration.</p></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="verifying-python-environment">
+<h4>Verifying Python environment<a class="headerlink" href="#verifying-python-environment" title="Link to this heading"></a></h4>
+<p>After installing all the packages, run the Python verification script <a class="reference external" href="#"><span class="xref myst">verify_environment.py</span></a> to check that the required packages are installed and can be imported successfully.</p>
+<p>Run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">verify-environment.py</span></code>, and you should see output similar to the figure above.</p>
+</section>
+</section>
+</section>
+<section id="using-google-colab">
+<h2>2. Using Google Colab<a class="headerlink" href="#using-google-colab" title="Link to this heading"></a></h2>
+<p>You can also run all the code examples in tutorials using <a class="reference external" href="https://colab.research.google.com/">Google Colab</a>, a free cloud-based platform that provides Jupyter Notebook environments with preinstalled ML libraries.</p>
+<section id="opening-jupyter-notebooks-in-google-colab">
+<h3>2.1 Opening jupyter notebooks in Google Colab<a class="headerlink" href="#opening-jupyter-notebooks-in-google-colab" title="Link to this heading"></a></h3>
+<p>Go to the <a class="reference external" href="https://colab.research.google.com/notebooks/intro.ipynb">Google Colab website</a>, click <strong>File</strong> → <strong>Open notebook</strong>, and a pop-up window will appear.</p>
+<p>Select <strong>GitHub</strong> from the left-hand menu and search for <strong>ENCCS/</strong>. You should see the relevant Jupyter notebooks in the <strong>ENCCS/practical-machine-learning</strong> repository.</p>
+<p>Refer to the figure below for a visual guide.</p>
+<p>Open the Jupyter notebook you want to use. Before running any code cells, select <strong>File</strong> → <strong>Save a copy in Drive</strong> to save your own copy to Google Drive.</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../../_images/search-notebooks-in-google-colab.png"><img alt="../../_images/search-notebooks-in-google-colab.png" src="../../_images/search-notebooks-in-google-colab.png" style="width: 80%;" />
+</a>
+</figure>
+<div style="margin-bottom: 2em;"></div>
+</section>
+<section id="connecting-to-a-hosted-runtime">
+<h3>2.2 Connecting to a hosted runtime<a class="headerlink" href="#connecting-to-a-hosted-runtime" title="Link to this heading"></a></h3>
+<p>In Google Colab, go to the top-right corner and click <strong>Connect</strong> to link your notebook to a Google-hosted runtime environment.
+If you need GPU or TPU acceleration, select <strong>Runtime</strong> → <strong>Change runtime type</strong>, then choose the desired hardware accelerator.</p>
+</section>
+<section id="run-the-code">
+<h3>2.3 Run the code<a class="headerlink" href="#run-the-code" title="Link to this heading"></a></h3>
+<p>After connecting, follow the instructions inside the Jupyter Notebooks.
+You can run each cell individually by pressing <strong>Shift</strong> + <strong>Enter</strong>, or execute the entire notebook using <strong>Runtime</strong> → <strong>Run all</strong>.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../../" class="btn btn-neutral float-left" title="Practical Machine Learning" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../01-intro-to-ML/" class="btn btn-neutral float-right" title="Introduction to Machine Learning" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, The contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
