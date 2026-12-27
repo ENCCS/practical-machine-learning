@@ -3,7 +3,7 @@
 
 Yesterday, we introduced the fundamental principles and key concepts of ML. We also discussed the focus of this workshop: exploring how ML can be applied to scientific data and research problems. In particular, we looked at the general workflow of a ML project, with an emphasis on data preparation and preprocessing. This included essential steps such as handling missing values and encoding categorical variables to make the data suitable for ML algorithms.
 
-In this episode, we will move from data preparation to specific ML tasks, focusing on **classification**, a fundamental type of supervised learning. Classification aims to train a model to assign data samples to predefined categories based on their features. Using the Penguins dataset as an example, we will explore several representative classification algorithms, including k-Nearest Neighbors (kNN), Logistic Regression, Support Vector Machines (SVM), Decision Trees, and Random Forests. We will train these models, evaluate their predictive performance using metrics such as accuracy, precision, recall, and F1-score, and compare their results to understand the strengths and limitations of different approaches.
+In this episode, we will move from data preparation to specific ML tasks, focusing on **classification**, a fundamental type of supervised learning. Classification aims to train a model to assign data samples to predefined categories based on their features. Using the Penguins dataset as an example, we will explore several representative classification algorithms, including k-Nearest Neighbors (kNN), Logistic Regression, Support Vector Machines (SVM), Decision Trees, and Neural Networks. We will train these models, and then evaluate their predictive performance using metrics such as accuracy, confusion matrices, and decision boundary visualizations.
 
 
 :::{objectives}
@@ -15,8 +15,8 @@ In this episode, we will move from data preparation to specific ML tasks, focusi
 
 
 :::{instructor-note}
-- 40 min teaching/demonstration
-- 40 min exercises
+- 50 min teaching/demonstration
+- 50 min exercises
 :::
 
 
@@ -39,10 +39,8 @@ Depending on the number of classes (labels), a classification task can be either
 - **Multiclass classification**: The model predicts one of more than two possible classes. For example, classifying images into categories such as cats, dogs, or birds.
 
 
-In this episode, we will perform a supervised classification task to categorize penguins into three species (Adelie, Chinstrap, and Gentoo), based on their physical measurements, such as flipper length, body mass, and other features. We will build and train several classifiers using a range of representative ML algorithms, from relatively simple methods such as k-Nearest Neighbors (kNN) to more advanced approaches, including neural networks.
-
-
-Once the models are trained, we will use them to predict the species of penguins in unseen data and evaluate their performance using metrics such as accuracy, precision, recall, and F1-score. By comparing these evaluation metrics, we will assess the strengths and limitations of each model and identify which approaches perform best on the Palmer Penguins dataset.
+In this episode, we will perform a supervised classification task to categorize penguins into three species (Adelie, Chinstrap, and Gentoo), based on their physical measurements, such as flipper length, body mass, and other features. We will build and train several classifiers using a range of representative ML algorithms, from relatively simple methods such as k-Nearest Neighbors (kNN) to advanced approaches, including neural networks.
+Once the models are trained, we will use them to predict the species of penguins in unseen data and evaluate their performance using metrics such as accuracy, confusion matrices, and decision boundary visualizations.
 
 
 ### 1.2 Data preparation
@@ -52,37 +50,46 @@ In the previous episode, [Episode 4: Data Preparation for Machine Learning](./04
 
 
 In this episode, we will revisit these data preparation and preprocessing steps, with particular emphasis on encoding categorical variables. The Palmer Penguins dataset contains three categorical variables: `island`, `sex`, and `species`.
-We will use `LabelEncoder()` to transform these categorical variables into numerical representations that can be used by ML algorithms. Practical code examples are provided in the accompanying [Jupyter Notebook](./jupyter-notebooks/5-ML-Classifion.ipynb)).
+We will use `LabelEncoder()` to transform these categorical variables into numerical representations. Practical code examples are provided in the accompanying [Jupyter Notebook](../jupyter-notebooks/05-ML-Classification.ipynb)) and [Python script](../code-examples/05-ML-Classification.py).
 
 
 ```python
+# load dataset and perform data preprocessing
+penguins = sns.load_dataset('penguins')
+# remove samples containing missing values
+penguins_classification = penguins.dropna()
+# remove duplicate records
+penguins_classification = penguins_classification.drop_duplicates()
+
 from sklearn.preprocessing import LabelEncoder
 encoder = LabelEncoder()
 
-penguins = sns.load_dataset('penguins')
-penguins_classification = penguins.dropna()
+# encode species column (0 = Adelie, 1 = Chinstrap, 2 = Gentoo)
+penguins_classification['species'] = encoder.fit_transform(penguins_classification['species'])
 
-# encode `species` column with 0=Adelie, 1=Chinstrap, and 2=Gentoo
-penguins_classification.loc[:, 'species'] = encoder.fit_transform(penguins_classification['species'])
+# encode island column (0=Biscoe, 1=Dream, 2=Torgersen)
+penguins_classification['island'] = encoder.fit_transform(penguins_classification['island'])
 
-# encode `island` column with 0=Biscoe, 1=Dream and 2=Torgersen
-penguins_classification.loc[:, 'island'] = encoder.fit_transform(penguins_classification['island'])
-
-# encode `sex` column with 0=Female, and 1=Male
-penguins_classification.loc[:, 'sex'] = encoder.fit_transform(penguins_classification['sex'])
+# encode sex column (0=Female, 1=Male)
+penguins_classification['sex'] = encoder.fit_transform(penguins_classification['sex'])
 ```
+
+
+:::{figure} ../images/classification/encode-categorical-variables.png
+:align: center
+:width: 80%
+
+:::
+<div style="margin-bottom: 2em;"></div>
 
 
 :::{discussion}
 
-Among the three categorical variables in this dataset, which one should we use as the target label for our ML classification task?
-- Why do we choose `species` as the target variable?
-- Why don't we use the other two categorical variables, `island` and `sex`, as the target labels?
+Among the three categorical variables in this dataset, which one should we select as the target variable for our classification task? Why this variable, and why not the other two?
 :::
 
 
-For the classification task, For our classification task, we will use the categorical variable `species` as the target variable (label) and the remaining numerical variables as features to train the model to predict the species of penguins.
-
+For the classification task, we will use the categorical variable `species` as the target variable (label) and the remaining numerical variables as features to train the model and then to predict the species of penguins.
 
 
 ### 1.3 Data preprocessing
@@ -91,26 +98,33 @@ For the classification task, For our classification task, we will use the catego
 In this episode, data processing will focus on two essential steps: **data splitting** and **feature scaling**
 
 
-#### 1.3.1 Data splitting
+#### Data splitting
 
 
 Data splitting involves two important substeps: splitting into features and labels, and splitting into training and testing sets.
 
 
 The first step is to separate the dataset into features and labels.
-- Features (also known as predictors or independent variables) are the input variables used by the model to make predictions.
-- Labels (also called target variables) represent the outcomes that the model aims to predict.
+- **Features** (also known as predictors or independent variables) are the input variables used by the model to make predictions.
+- **Labels** (also called target variables) represent the outcomes that the model aims to predict.
 
 
 ```python
-X = penguins_classification.drop(['species'], axis=1)
-y = penguins_classification['species'].astype('int')
+penguins_classification = penguins.dropna().copy()
+penguins_classification = penguins_classification.drop_duplicates()
+
+# select input features
+X = penguins_classification[['bill_length_mm', 'bill_depth_mm',
+	'flipper_length_mm', 'body_mass_g']].copy()
+
+# select target variable (label)
+y = penguins_classification[['species']].copy()
 ```
 
 
 The second step is to split the Penguins dataset into training and testing sets:
-- **Training set:** Used to train the ML models, allowing them to learn patterns and relationships from the data.
-- **Testing set:** Reserved for evaluating the trained models' performance on unseen data, helping us assess how well they generalize to new data.
+- **Training set** is used to train the ML models, allowing them to learn patterns and relationships from the data.
+- **Testing set** is reserved for evaluating the trained models' performance on unseen data, helping us assess how well they generalize to new data.
 
 
 A common practice is to allocate 80% of the data for training and the remaining 20% for testing. This provides sufficient data for model training while retaining a meaningful portion to evaluate model's performance.
@@ -121,9 +135,11 @@ Setting a fixed `random_state` ensures that the split is reproducible, allowing 
 ```python
 from sklearn.model_selection import train_test_split
 
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=123)
+X_train, X_test, y_train, y_test = train_test_split(X, y,
+	test_size=0.2, random_state=123)
 
-print(f"Number of examples for training is {len(X_train)} and test is {len(X_test)}")
+print(f"Training set contains {len(X_train)} examples, "
+	f"and Testing set contains {len(X_test)} examples.")
 ```
 
 
@@ -145,7 +161,7 @@ Overall, the choice of splitting strategy should depend on the characteristics o
 :::
 
 
-#### 1.3.2 Feature scaling
+#### Feature scaling
 
 
 Let's look at the numerical features in more detail. We can see that bill depth has values around 20, flipper length is around 200, while body mass is much larger, typically ranging from 4000 to 5000.
@@ -207,15 +223,17 @@ X_test_scaled = scaler.transform(X_test)
 
 
 After preparing the Penguins dataset by handling missing values, encoding categorical variables, and splitting it into features/labels and training/testing sets, the next step is to train several classifiers using the penguins’ physical measurements.
+
+
 In this episode, we will experiment with instance-based, probability-based, hyperplane-based, tree-based, and neural network-based algorithms. Each of these algorithms offers a different approach to recognizing patterns and making predictions on unseen data. By applying them to the same prepared dataset, we can make a fair and meaningful comparison of their predictive performance.
 
 
 The workflow for training and evaluating a classification model generally follows these steps:
-- Choose a model class and import it, for example, `from sklearn.xxx import XXX`.
+- Choose a model class and import it, for example, `from sklearn.XXXX import XXX`.
 - Set the model’s hyperparameters by creating an instance of the class with the desired values, for example, `xxx_model = XXX(<... hyperparameters ...>)`.
-- Train the model on the preprocessed training data using the `.fit()` method: `xxx_model.fit(X_train_scaled, y_train)`.
-- Make predictions on the testing data using the `.predict()` method: `y_pred_xxx = xxx_model.predict(X_test_scaled)`.
-- Evaluate model performance using appropriate metrics, such as accuracy: `score_xxx = accuracy_score(y_test, y_pred_xxx)`.
+- Train the model on the preprocessed training data using the `.fit()` method: `xxx_model.fit(X_train_scaled, y_train.values.ravel())`.
+- Make predictions on the testing data using the `.predict()` method: `xxx_y_pred = xxx_model.predict(X_test_scaled)`.
+- Evaluate model performance using appropriate metrics, such as accuracy: `xxx_score = accuracy_score(y_test, xxx_y_pred)`.
 - Visualize the results, for example, by plotting a confusion matrix or other diagnostic charts to gain further insight into model’s performance.
 
 
@@ -226,35 +244,41 @@ The workflow for training and evaluating a classification model generally follow
 
 
 One simple and widely used classification method is the k-Nearest Neighbors (kNN) algorithm. kNN is a non-parametric, instance-based approach that predicts a sample's label by considering the majority class of its *k* closest neighbors in the training set. Unlike many other ML algorithms, **kNN does not have a traditional training phase**. Instead, it simply **stores training data and performs necessary calculations when making a prediction**. This is why kNN is called a **lazy learner**: it is easy to implement, but making predictions can be computationally expensive, especially when working with large datasets.
+
+
 The following example illustrates how kNN classifies a new query point. Given a query point, kNN first calculates its distance to every point in the training set. It then identifies the *k* closest points, and the class that appears most frequently among these neighbors is assigned as the predicted label for the query point.
 The choice of *k* is important for the model's performance. A small *k* may make the model too sensitive to noise, while a large *k* may lead to overly smooth decision boundaries, making it harder to capture important local patterns.
 
 
 :::{figure} ../images/classification/knn-example.png
 :align: center
-:width: 90%
+:width: 80%
 :::
+<div style="margin-bottom: 2em;"></div>
 
 
 ### 2.2 Training a kNN model
 
-Let’s create a KNN model. Here, we set `k = 3`, meaning that the algorithm will consider the 3 nearest neighbors to determine the class of a data point. We then train the model on the training set using the `.fit()` method.
+Let’s create a kNN model. Here, we set `k = 3`, meaning that the algorithm will consider the 3 nearest neighbors to determine the class of a query point. We then "train" the model on the training set using the `.fit()` method.
 
 ```python
 from sklearn.neighbors import KNeighborsClassifier
 
+# initialize a kNN classifier with 3 nearest neighbors
 knn_model = KNeighborsClassifier(n_neighbors=3)
-knn_model.fit(X_train_scaled, y_train)
+
+# train kNN model using scaled training data
+knn_model.fit(X_train_scaled, y_train.values.ravel())
 ```
 
 
 ### 2.3 Evaluating model performance
 
 
-#### 2.2.1 Classification report
+#### Classification report
 
 
-After fitting the model to the training dataset, we use the trained KNN model to predict the species on the testing set and evaluate its performance.
+After fitting the kNN model to the training set, we use the trained model to predict the species on the testing set and evaluate its performance.
 
 
 In classification tasks, model predictions are compared with the ground-truth labels to evaluate model's performance. This comparison is often summarized using four key concepts: True Positive (**TP**), True Negative (**TN**), False Positive (**FP**), and False Negative (**FN**).
@@ -262,8 +286,9 @@ In classification tasks, model predictions are compared with the ground-truth la
 
 :::{figure} ../images/classification/confusion-matrix.png
 :align: center
-:width: 90%
+:width: 80%
 :::
+<div style="margin-bottom: 2em;"></div>
 
 
 These four outcomes form the basis for several commonly used evaluation metrics which provides a comprehensive summary of the model's classification performance.
@@ -275,87 +300,94 @@ These four outcomes form the basis for several commonly used evaluation metrics 
 
 
 ```python
-# predict on testing data
-y_pred_knn = knn_model.predict(X_test_scaled)
+# predict target labels for scaled testing data
+knn_y_pred = knn_model.predict(X_test_scaled)
 
-# evaluate model performance
+# evaluate model performance using accuracy score
 from sklearn.metrics import classification_report, accuracy_score
+knn_score = accuracy_score(y_test, knn_y_pred)
 
-score_knn = accuracy_score(y_test, y_pred_knn)
-print("Accuracy for k-Nearest Neighbors:", score_knn)
-print("\nClassification Report:\n", classification_report(y_test, y_pred_knn))
+# print accuracy score and classification report
+print("Accuracy for k-Nearest Neighbors:", knn_score)
+print("\nClassification Report:\n", classification_report(y_test, knn_y_pred))
 ```
 
-:::{warning}
-en figure for output numbers
+:::{figure} ../images/classification/knn-classification-report.png
+:align: center
+:width: 80%
 :::
+<div style="margin-bottom: 2em;"></div>
 
 
-#### 2.2.2 Confusion matrix
+#### Confusion matrix
 
 
 In addition to the evaluation metrics mentioned above, the model's performance can also be summarized using a **confusion matrix**, which provides a tabular representation of the four classification outcomes and illustrates how effectively the model distinguishes between different classes.
+
+
 For a multiclass problem like the Penguins dataset, the confusion matrix is an **N x N** matrix, where N represents the number of target classes (here, **N=3** for the three penguins species).
 Each cell *(i,j)* shows the number of instances where the true class was *i* and the model predicted class *j*. Diagonal elements correspond to correct predictions, while off-diagonal elements indicate misclassifications. This visualization provides an intuitive overview of how often the model predicts correctly and where it tends to make errors.
 
 
 ```python
+# define a function to visualize confusion matrix
 from sklearn.metrics import confusion_matrix
-
-def plot_confusion_matrix(conf_matrix, title, fig_name):
+def plot_confusion_matrix(conf_matrix, title, fig_name=None):
     plt.figure(figsize=(6, 5))
     sns.heatmap(conf_matrix, annot=True, fmt='d', cmap='OrRd',
                 xticklabels=["Adelie", "Chinstrap", "Gentoo"],
-                yticklabels=['Adelie', 'Chinstrap', 'Gentoo'], cbar=True)
-    
+                yticklabels=['Adelie', 'Chinstrap', 'Gentoo'],
+                cbar=True)
     plt.xlabel("Predicted Label")
     plt.ylabel("True Label")
     plt.title(title)
     plt.tight_layout()
-    plt.savefig(fig_name)
 
-cm_knn = confusion_matrix(y_test, y_pred_knn)
-plot_confusion_matrix(cm_knn, "Confusion Matrix using kNN algorithm", "knn-confusion-matrix.png")
+knn_cm = confusion_matrix(y_test, knn_y_pred)
+
+plot_confusion_matrix(knn_cm, "Confusion Matrix for k-Nearest Neighbors")
 ```
 
 
 :::{figure} ../images/classification/knn-confusion-matrix.png
 :align: center
-:width: 75%
+:width: 60%
 
 The first row: there are 28 Adelie penguins in the test data, and all these penguins are identified as Adelie (valid). The second row: there are 20 Chinstrap pengunis in the test data, with 2 identified as Adelie (invalid), and 18 identified as Chinstrap (valid). The third row: there are 19 Gentoo penguins in the test data, and all these penguins are identified as Gentoo (valid).
 :::
 
 
-:::{warning}
-The choice of `k` can greatly affect the accuracy of kNN. Always try multiple `k` values and compare their performance. For the Penguins dataset, test different k values (*e.g.*, 3, 5, 7, 9, …) to find the optimal *k* that gives the best classification results (accuracy score).
-:::
+#### Decision boundary visualization
 
 
-
-#### 2.2.2 Decision boundary visualization
-
-
-**Decision boundaries** define the regions of feature space in which a classification model assigns different class labels. They separate regions belonging to different predicted classes and can be represented as lines in 2D, planes in 3D, or hyperplanes in higher dimensions.
+**Decision boundaries** define the regions of a feature space in which a classification model assigns different class labels. They separate regions belonging to different predicted classes and can be represented as lines in 2D, planes in 3D, or hyperplanes in higher dimensions.
 The shape of decision boundaries, whether linear or complex and irregular, depends on the model type, its parameters, the selected features, and the distribution of the training data.
 
 
 Visualizing decision boundaries helps interpret model behavior, compare classification algorithms, and understand how models separate different classes. Simple, **smooth boundaries may indicate better generalization**, **while highly irregular boundaries can suggest overfitting**.
 
 
-Run the code example in the [Jupyter notebook] to visualize the decision boundaries of the kNN model, as shown below.
+Run the code example in the [Jupyter Notebook](../jupyter-notebooks/05-ML-Classification.ipynb)) or [Python script](../code-examples/05-ML-Classification.py) to visualize the decision boundaries of the kNN model, as shown below.
 
 
 :::{figure} ../images/classification/knn-decision-boundary.png
 :align: center
-:width: 95%
+:width: 100%
 :::
 
 
-## 3. Logistic Regression
+:::{warning}
+The choice of *k* can greatly affect the accuracy of kNN. Always try multiple *k* values and compare their performance. For the Penguins dataset, test different *k* values (*e.g.*, 3, 5, 7, 9, …) to find the optimal *k* that gives the best classification results (accuracy score).
+:::
 
 
-**Logistic Regression** is a basic and widely used classification algorithm for predicting categorical outcomes. Despite its name, it is not actually a regression algorithm. Instead, it is a classification method that predicts the **probability** of an instance belonging to a particular class.
+## 3. Probability-Based Classification Methods
+
+
+### 3.1 Logistic Regression
+
+
+**Logistic Regression** is a basic and widely used classification algorithm for predicting categorical outcomes. Despite its name, it is actually not a regression algorithm. Instead, it is a classification method that predicts the **probability** of an instance belonging to a particular class.
 - For binary classification, it uses the logistic (or **sigmoid**) function to convert a linear combination of input features into a probability between 0 and 1.
 	- The predicted probability is then compared with a threshold, typically 0.5, to determine the final class.
 - For multiclass classification, logistic regression can be extended using methods such as One-vs-Rest (OvR) or softmax regression.
@@ -363,54 +395,61 @@ Run the code example in the [Jupyter notebook] to visualize the decision boundar
 	- Instead of training separate binary classifiers, softmax regression calculates the probabilities of all classes at the same time, assigning each instance to the class with the highest predicted probability.
 
 
-:::{figure} ../images/classification/logistic-regression-example.png
+:::{figure} ../images/classification/lr-example.png
 :align: center
-:width: 95%
+:width: 100%
 
 (Upper left) the sigmoid function; (upper middle) the softmax regression process: three input features to the softmax regression model resulting in three output vectors where each contains the predicted probabilities for three possible classes; (upper right) a bar chart of softmax outputs in which each group of bars represents the predicted probability distribution over three classes; (lower subplots) three binary classifiers distinguish one class from the other two classes using the OvR approach.
 :::
 
 
-The process of creating a Logistic Regression model and fitting it to the training data is very similar to the approach used for the kNN model described earlier, with the main difference being the choice of classifier. A code example and the resulting confusion matrix plot are provided below.
+The process of creating a Logistic Regression model and fitting it to the training data is very similar to the approach used for the kNN model described above, with the main difference being the choice of classifier. A code example and the resulting confusion matrix and decision boundary plots are provided below.
 
 ```python
 from sklearn.linear_model import LogisticRegression
 
-lr_model = LogisticRegression(random_state = 123)
-lr_model.fit(X_train_scaled, y_train)
+lr_model = LogisticRegression(random_state=123)
+lr_model.fit(X_train_scaled, y_train.values.ravel())
+lr_y_pred = lr_model.predict(X_test_scaled)
+lr_score = accuracy_score(y_test, lr_y_pred)
 
-y_pred_lr = lr_model.predict(X_test_scaled)
+print("Accuracy for Logistic Regression:", lr_score)
+print("\nClassification Report:\n", classification_report(y_test, lr_y_pred))
 
-score_lr = accuracy_score(y_test, y_pred_lr)
-print("Accuracy for Logistic Regression:", score_lr )
-print("\nClassification Report:\n", classification_report(y_test, y_pred_lr))
-
-cm_lr = confusion_matrix(y_test, y_pred_lr)
-
-plot_confusion_matrix(cm_lr, "Confusion Matrix using Logistic Regression algorithm", "confusion-matrix-lr.png")
+lr_cm = confusion_matrix(y_test, lr_y_pred)
+plot_confusion_matrix(lr_cm, "Confusion Matrix for Logistic Regression")
 ```
 
-
-:::{figure} ./images/5-confusion-matrix-lr.png
+:::{figure} ../images/classification/lr-confusion-matrix.png
 :align: center
-:width: 75%
+:width: 60%
 :::
+<div style="margin-bottom: 2em;"></div>
 
 
-### (Optional) Naive Bayes
+:::{figure} ../images/classification/lr-decision-boundary.png
+:align: center
+:width: 100%
+:::
+<div style="margin-bottom: 2em;"></div>
+
+
+### 3.2 Naive Bayes (Optional)
 
 
 The **Naive Bayes** algorithm is a simple yet powerful probabilistic classification algorithm based on [Bayes' Theorem](https://en.wikipedia.org/wiki/Bayes%27_theorem).
 It predicts the class of a new instance by calculating the probability of that instance belonging to each possible class and selecting the class with the highest probability.
 
-Suppose we have a penguin with the following measurements: bill length = 39.1 mm, bill depth = 18.7 mm, flipper length = 191 mm, and body mass = 4,250 g. We want to predict which species this penguin belongs to based on these features.
+
+Suppose we have a penguin with the following measurements: bill length = 39.1 mm, bill depth = 18.7 mm, flipper length = 191 mm, and body mass = 4250 g. We want to predict which species this penguin belongs to based on these features.
+
 
 | Feature | Adelie | Chinstrap | Gentoo |
 | :-----: | :----: | :-------: | :----: |
-| Bill length | 0.20 | 0.30 | 0.50 |
-| Bill depth | 0.80 | 0.10 | 0.10 |
-| Flipper length | 0.30 | 0.60 | 0.10 |
-| Body mass | 0.20 | 0.10 | 0.70 |
+| Bill length = 39.1 mm | 0.20 | 0.30 | 0.50 |
+| Bill depth = 18.7 mm | 0.80 | 0.10 | 0.10 |
+| Flipper length = 191 mm | 0.30 | 0.60 | 0.10 |
+| Body mass = 4250 g | 0.20 | 0.10 | 0.70 |
 | Raw probability <br> (multiplication) | 0.0096 | 0.0018 | 0.00035 |
 | Normalized probability | 81.63% | 15.31% | 2.98% |
 
@@ -440,9 +479,10 @@ Both Logistic Regression and Naive Bayes are **probabilistic classifiers** that 
 
 The two algorithms also differ in their underlying approaches, assumptions, and decision boundaries. The following example compares their decision boundaries on a synthetic dataset with two features. It illustrates a fundamental difference: Logistic Regression learns a decision boundary directly, whereas Naive Bayes models the feature distributions for each class and uses them to make predictions.
 
-:::{figure} ../images/classification/naive-bayes-example.png
+
+:::{figure} ../images/classification/lr-vs-gauss-nb.png
 :align: center
-:width: 95%
+:width: 80%
 :::
 
 
@@ -473,7 +513,7 @@ Naive Bayes is a **generative** model that uses Bayes' theorem to estimate the p
 | Training speed | Generally fast | Very fast |
 | Typical applications | Classification, risk prediction | Spam detection, text classification |
 
-===========Logistic Regression learns how to separate classes directly, while Naive Bayes learns how features are distributed within each class. Both estimate class probabilities, but they use different assumptions and approaches to make predictions.======
+Logistic Regression learns how to separate classes directly, while Naive Bayes learns how features are distributed within each class. Both estimate class probabilities, but they use different assumptions and approaches to make predictions.
 ::::
 
 
@@ -483,92 +523,136 @@ Below is a code example demonstrating how to train a **Gaussian Naive Bayes** cl
 ```python
 from sklearn.naive_bayes import GaussianNB
 
-nb_model = GaussianNB()
-nb_model.fit(X_train_scaled, y_train)
+gauss_nb_model = GaussianNB()
+gauss_nb_model.fit(X_train_scaled, y_train.values.ravel())
+gauss_nb_y_pred = gauss_nb_model.predict(X_test_scaled)
+gauss_nb_score = accuracy_score(y_test, gauss_nb_y_pred)
 
-y_pred_nb = nb_model.predict(X_test_scaled)
+print("Accuracy for Gaussian Naive Bayes:", gauss_nb_score)
+print("\nClassification Report:\n",
+	classification_report(y_test, gauss_nb_y_pred))
 
-score_nb = accuracy_score(y_test, y_pred_nb)
-print("Accuracy for Naive Bayes:", score_nb)
-print("\nClassification Report:\n", classification_report(y_test, y_pred_nb))
-
-cm_nb = confusion_matrix(y_test, y_pred_nb)
-plot_confusion_matrix(cm_nb, "Confusion Matrix using Gaussian Naive Bayes algorithm", "confusion-matrix-GaussianNB.png")
+gauss_nb_cm = confusion_matrix(y_test, gauss_nb_y_pred)
+plot_confusion_matrix(gauss_nb_cm,
+	"Confusion Matrix for (Gaussian) Naive Bayes")
 ```
 
 
-:::{figure} ../images/classification/confusion-matrix-gaussian-nb.png
+:::{figure} ../images/classification/gauss-nb-confusion-matrix.png
 :align: center
-:width: 75%
+:width: 60%
 :::
+<div style="margin-bottom: 2em;"></div>
 
 
-### Support Vector Machine (SVM)
+:::{figure} ../images/classification/gauss-nb-decision-boundary.png
+:align: center
+:width: 100%
+:::
+<div style="margin-bottom: 2em;"></div>
+
+
+## 4. Support Vector Machine (SVM)
 
 
 Previously, we presented an example using a Logistic Regression classifier, which produces a **linear decision boundary** to separate classes based on their features. It works particularly well when the data is linearly separable, and the decision boundary is typically located where the predicted probabilities of two classes are equal, indicating that the model is less certain when classifying data points near the decision boundary.
 
 
 For example, consider a simple scenario where two classes are well separated by a large gap, such as distinguishing cats from dogs based on their weight and size.
-In this case, Logistic Regression faces an inherent limitation, as multiple linear decision boundaries can separate the two classes. The algorithm does not have an inherent mechanism for selecting a single optimal boundary when several valid linear separators exist within the wide margin between the classes.
+In this case, Logistic Regression faces an inherent limitation, as multiple linear decision boundaries can separate the two classes, as shown in the below. The algorithm does not have an inherent mechanism for selecting a single optimal boundary when several valid linear separators exist within the wide margin between the classes.
 As a result, it may place the decision boundary somewhere in that gap, creating a broad, undefined region with little or no supporting data.
 This raises an important question: which decision boundary is truly optimal, and how can we assess its ability to generalize to unseen data?
 
 
 :::{figure} ../images/classification/svm-example-large-gap.png
 :align: center
-:width: 95%
+:width: 80%
 :::
+
+
+### 4.1 Introduction to support vector machine
 
 
 To better handle these situations, we can use the **Support Vector Machine** (**SVM**) algorithm. Unlike Logistic Regression, **SVM aims to maximize the margin**, which is the distance between the decision boundary and the closest data points from each class. These closest points are called **support vectors**, as illustrated in the figure below.
 When there is a wide gap between two classes, SVM uses this space to position the decision boundary as close as possible to the center of the gap while maximizing the margin. This helps create a more stable and reliable classifier, especially when the classes are clearly separated.
 
 
-While Logistic Regression uses all data points to estimate class probabilities, SVM mainly relies on the most important ones: the points closest to the decision boundary. This makes SVM less sensitive to changes in data points far from the boundary (outliers) and helps it find a clear separation between classes.
+While Logistic Regression uses all data points to estimate class probabilities, SVM mainly relies on the most important ones: the **data points closest to the decision boundary**. This makes SVM less sensitive to changes in data points far from the boundary (outliers) and helps it find a clear separation between classes.
 
 
 :::{figure} ../images/classification/svm-example-with-max-margin-separation.png
 :align: center
-:width: 95%
+:width: 80%
 
 The SVM classification boundary for distinguishing cats and dogs based on ear length and weight. The solid black line represents the maximum margin hyperplane (decision boundary), while the dashed green lines indicate the positive and negative hyperplanes that define the margin. The black circles highlight the support vectors --- the critical data points that determine the width of the margin.
 :::
 
+
+### 4.2 Training a SVM model
 
 To implement SVM, we use **SVC** (Support Vector Classification) from `sklearn.svm`. It provides different kernels that determine the shape of decision boundary. By default, it uses the `rbf` (Radial Basis Function) kernel, which can learn complex, non-linear decision boundaries by implicitly mapping the input features into a higher-dimensional space.
 Other available options include `linear`, `poly`, and `sigmoid`. You can experiment with these kernels to explore how different choices affect the shape of the decision boundary and the model's classification performance.
 
 
 When using the `rbf` kernel, two key hyperparameters are needed to configure an SVC model: `C` (regularization strength) and `gamma` (kernel coefficient). These parameters control how the model balances the margin width against classification accuracy.
-The following code example demonstrates how to use SVC with the rbf kernel to classify penguin species.
+The following code example demonstrates how to use SVC with the `rbf` kernel to classify penguin species.
 
 
 ```python
 from sklearn.svm import SVC
 
-svm_model = SVC(kernel='rbf', C=1.0, gamma='scale', random_state=123)
-svm_model.fit(X_train_scaled, y_train)
+svm_model = SVC(kernel='rbf', C=10.0, gamma=1.00, random_state=123)
+svm_model.fit(X_train_scaled, y_train.values.ravel())
+svm_y_pred = svm_model.predict(X_test_scaled)
+svm_score = accuracy_score(y_test, svm_y_pred)
 
-y_pred_svm = svm_model.predict(X_test_scaled)
+print("Accuracy for Support Vector Machine:", svm_score)
+print("\nClassification Report:\n", classification_report(y_test, svm_y_pred))
 
-score_svm = accuracy_score(y_test, y_pred_svm)
-print("Accuracy for Support Vector Machine:", score_svm)
-print("\nClassification Report:\n", classification_report(y_test, y_pred_svm))
-
-cm_svm = confusion_matrix(y_test, y_pred_svm)
-
-plot_confusion_matrix(cm_svm, "Confusion Matrix using Support Vector Machine algorithm", "confusion-matrix-svm.png")
+svm_cm = confusion_matrix(y_test, svm_y_pred)
+plot_confusion_matrix(svm_cm, "Confusion Matrix for Support Vector Machine")
 ```
 
 
-:::{figure} ../images/classification/confusion-matrix-svm.png
+:::{figure} ../images/classification/svm-confusion-matrix.png
 :align: center
-:width: 75%
+:width: 60%
+:::
+<div style="margin-bottom: 2em;"></div>
+
+
+:::{figure} ../images/classification/svm-decision-boundary-c10.0-g1.00.png
+:align: center
+:width: 100%
+:::
+<div style="margin-bottom: 2em;"></div>
+
+
+### 4.3 Influence of hyperparameters on decision boundary
+
+
+For the `rbf` kernel, we can control trade-off between margin width and classification accuracy by adjusting hyperparameters such as `C` (regularization strength) and `gamma` (kernel coefficient).
+- Small gamma values (*e.g.*, 0.10) make each point’s influence spread out over a large area, resulting in a smoother, simpler decision boundary that may appear almost linear.
+- Large gamma values (*e.g.*, 10.0) make each point’s influence very localized, allowing decision boundary to bend sharply around points and capture more complex patterns in data, but potentially leading to overfitting.
+
+
+:::{figure} ../images/classification/svm-decision-boundary-c10.0-g0.10.png
+:align: center
+:width: 100%
 :::
 
 
-### Decision Tree
+:::{figure} ../images/classification/svm-decision-boundary-c10.0-g10.0.png
+:align: center
+:width: 100%
+:::
+<div style="margin-bottom: 2em;"></div>
+
+
+## 5. Tree-Based Classification Methods
+
+
+### 5.1 Decision Tree
 
 
 The **Decision Tree** algorithm is a versatile and highly *interpretable* method for classification tasks. Its core idea is to **recursively split the dataset into smaller subsets based on feature thresholds, creating a tree-like structure of decisions that maximizes the separation of target classes**.
@@ -578,9 +662,9 @@ You can think of it as asking a series of simple yes/no questions to split the d
 For example, a decision tree can classify cats and dogs based on two or three features, such as ear shape, body size, or tail length. It does this by asking a series of simple questions about these features, such as "Is the weight less than 3.0 kg?" or "Is the tail length less than 9.0 cm?" Based on the answers, the algorithm progressively splits the data into smaller groups until it can make a final prediction.
 
 
-:::{figure} ../images/classification/decision-tree-example.png
+:::{figure} ../images/classification/dt-example.png
 :align: center
-:width: 95%
+:width: 100%
 
 (Upper): Decision boundary separating cats and dogs based on two features (ear length and weight), along with the corresponding decision tree structure.
 (lower): Decision boundaries separating cats and dogs based on three features (ear length, weight, and tail length), and the corresponding decision tree structure.
@@ -589,16 +673,16 @@ For example, a decision tree can classify cats and dogs based on two or three fe
 
 How can we evaluate the effectiveness of a Decision Tree? More specifically, how can we measure how well it separates different classes at each decision point (also known as a node)?
 Ideally, each split should create smaller groups containing mostly samples from the same class, that is we want to **minimize the impurity of each node**.
+
+
 Decision Trees use different measures of impurity to determine which feature and threshold provide the best split. The two most common measures are Gini Impurity and Entropy.
 - **Gini Impurity** measures the probability of incorrectly classifying a randomly selected sample if its class label is assigned based on the class distribution within the node.
 	- A lower Gini Impurity indicates that the node contains samples that mostly belong to the same class.
 	- A value of zero means the node is completely pure, containing only one class.
+	- For a detailed mathematical explanation of how to calculate Gini Impurity before and after a Decision Tree split, please refer to [this link](https://hpc.pages.naiss.se/training/classical_ml/day1/theory1/#32-how-a-tree-picks-the-best-split).
 - **Entropy** measures the uncertainty or disorder in a node based on the distribution of its class labels.
 	- Higher entropy means the classes are more mixed, while lower entropy means one class dominates.
 	- Like Gini Impurity, entropy reaches zero when all samples in a node belong to the same class.
-
-
-For a detailed mathematical explanation of how to calculate Gini Impurity before and after a Decision Tree split, please refer to [this link](https://hpc.pages.naiss.se/training/classical_ml/day1/theory1/#32-how-a-tree-picks-the-best-split).
 
 
 Below is a code example demonstrating the Decision Tree classifier applied to the penguins classification task.
@@ -607,24 +691,32 @@ Below is a code example demonstrating the Decision Tree classifier applied to th
 ```python
 from sklearn.tree import DecisionTreeClassifier
 
-dt_model = DecisionTreeClassifier(max_depth=3, random_state = 123)
-dt_model.fit(X_train_scaled, y_train)
+dt_model = DecisionTreeClassifier(max_depth=5, random_state = 123)
+dt_model.fit(X_train_scaled, y_train.values.ravel())
+dt_y_pred = dt_model.predict(X_test_scaled)
+dt_score = accuracy_score(y_test, dt_y_pred)
 
-y_pred_dt = dt_model.predict(X_test_scaled)
+print("Accuracy for Decision Tree:", dt_score)
+print("\nClassification Report:\n", classification_report(y_test, dt_y_pred))
 
-score_dt = accuracy_score(y_test, y_pred_dt)
-print("Accuracy for Decision Tree:", score_dt )
-print("\nClassification Report:\n", classification_report(y_test, y_pred_dt))
-
-cm_dt = confusion_matrix(y_test, y_pred_dt)
-plot_confusion_matrix(cm_dt, "Confusion Matrix using Decision Tree algorithm", "confusion-matrix-dt.png")
+dt_cm = confusion_matrix(y_test, dt_y_pred)
+plot_confusion_matrix(dt_cm, "Confusion Matrix for Decision Tree")
 ```
 
-:::{figure} ../images/classification/confusion-matrix-dt.png
+:::{figure} ../images/classification/dt-confusion-matrix.png
 :align: center
-:width: 75%
+:width: 60%
 :::
 
+
+:::{figure} ../images/classification/dt-decision-boundary.png
+:align: center
+:width: 100%
+:::
+<div style="margin-bottom: 2em;"></div>
+
+
+#### Visualizing tree structure
 
 In addition to the classification report and confusion matrix, we can also visualize the tree structure to better understand how penguins are classified based on their physical characteristics. This allows us to follow the sequence of decisions at each node and see how different features and thresholds are used to distinguish between penguin species.
 
@@ -632,20 +724,27 @@ In addition to the classification report and confusion matrix, we can also visua
 ```python
 from sklearn.tree import plot_tree
 
-plt.figure(figsize=(16, 6))
-plot_tree(dt_model, feature_names=X.columns, filled=True, rounded=True, fontsize=10)
+def plot_tree_structure(model, feature_names,
+    fig_name=None, title=None):
+    plt.figure(figsize=(20, 8))
+    plot_tree(model, feature_names=feature_names,
+        class_names=encoder.classes_, filled=True, rounded=True,
+        fontsize=10)
+    plt.title(title, fontsize=16)
+    plt.tight_layout()
 
-plt.title("Decision Tree Structure for Penguins Species Classification", fontsize=16)
-
-plt.tight_layout()
-plt.show()
+plot_tree_structure(model=dt_model, feature_names=X.columns)
 ```
 
 
-:::{figure} ../images/classification/decision-tree-structure.png
+:::{figure} ../images/classification/dt-tree-structure.png
 :align: center
 :width: 100%
 :::
+<div style="margin-bottom: 2em;"></div>
+
+
+#### Feature importance
 
 
 In addition to the confusion matrix, we can gain further insight into which input features contribute most to the model's predictions, which is known as **feature importance**.
@@ -659,20 +758,40 @@ Below is a code example showing how to calculate feature importance scores and v
 
 
 ```python
-importances = dt_model.feature_importances_
-features = X.columns
+def plot_feature_importance(model, feature_names, fig_name=None, title=None):
+    # get feature importance
+    importances = model.feature_importances_
+    # sort features by importance
+    indices = np.argsort(importances)
 
-plt.figure(figsize=(7, 4.5))
-plt.barh(features, importances, color="tab:orange", alpha=0.75)
-plt.xlabel("Feature Importance")
-plt.ylabel("Features")
-plt.title("Decision Tree Feature Importance")
-plt.tight_layout()
-plt.show()
+    plt.figure(figsize=(8, 4))
+    bars = plt.barh(
+        np.array(feature_names)[indices], importances[indices],
+        color="tab:orange", alpha=0.75
+    )
+    # ddd importance values
+    plt.bar_label(bars, fmt="%.3f", padding=4)
+    # adjust x-axis
+    plt.xlim(0, max(importances) * 1.12)
+
+    plt.xlabel("Feature Importance")
+    plt.ylabel("Features")
+    plt.title(title, fontsize=12)
+    plt.tight_layout()
+
+plot_feature_importance(model=dt_model, feature_names=X.columns)
 ```
 
 
-### (Optional) Ensemble learning methods
+:::{figure} ../images/classification/dt-feature-importance.png
+:align: center
+:width: 80%
+:::
+<div style="margin-bottom: 2em;"></div>
+
+
+
+### 5.2 Ensemble learning methods
 
 
 While Decision Trees are easy to interpret and visualize, they also have some notable limitations.
@@ -694,14 +813,15 @@ Depending on how the individual classifiers (*e.g.*, Decision Trees) are trained
 
 :::{figure} ../images/classification/ensemble-learning-methods.png
 :align: center
-:width: 90%
+:width: 80%
 :::
+<div style="margin-bottom: 2em;"></div>
 
 
-Additionally, we can combine different models to build a **meta-model**, which learns how to best combine their predictions. For example, we can first train a Decision Tree, an SVM, and a Logistic Regression model, and then use another Logistic Regression model as the meta-model to learn how to combine their predictions. This approach is known as **Stacking** (**Stacked Generalization**).
+Additionally, we can combine different models to build a **meta-model**, which learns how to best combine their predictions. For example, we can first train a Decision Tree, a SVM, and a Logistic Regression model, and then use another Logistic Regression model as the meta-model to learn how to combine their predictions. This approach is known as **Stacking** (**Stacked Generalization**).
 
 
-### (Optional) Random Forest
+#### Random Forest
 
 
 A **Random Forest** extends the concept of decision trees by combining a large ensemble of individual trees, **each trained on a randomly selected subset of the training data and a random subset of features**. 
@@ -712,17 +832,9 @@ The following code example demonstrates how to apply a Random Forest classifier 
 from sklearn.ensemble import RandomForestClassifier
 
 rf_model = RandomForestClassifier(n_estimators=100, max_depth=20, random_state=123)
-rf_model.fit(X_train_scaled, y_train)
-
-y_pred_rf = rf_model.predict(X_test_scaled)
-
-score_rf = accuracy_score(y_test, y_pred_rf)
-print("Accuracy for Random Forest:", score_rf )
-print("\nClassification Report:\n", classification_report(y_test, y_pred_rf))
-
-cm_rf = confusion_matrix(y_test, y_pred_rf)
-
-plot_confusion_matrix(cm_rf, "Confusion Matrix using Random Forest algorithm", "confusion-matrix-rf.png")
+rf_model.fit(X_train_scaled, y_train.values.ravel())
+rf_y_pred = rf_model.predict(X_test_scaled)
+rf_score = accuracy_score(y_test, rf_y_pred)
 ```
 
 
@@ -736,14 +848,14 @@ Here, we adopt two hyperparameters to configure the Random Forest model.
 	- This parameter limits the complexity of individual trees and helps reduce the risk of overfitting.
 
 
-Run the code in [Jupyter Notebook](xxxxx) to explore the results in greater detail, including classification reports, confusion matrices, feature importance scores, and visualizations of individual decision tree structures within the Random Forest.
+Run the code in [Jupyter Notebook](../jupyter-notebooks/05-ML-Classification.ipynb) and [Python script](../code-examples/05-ML-Classification.py) to explore the results in greater detail, including classification reports, confusion matrices, feature importance, and visualizations of individual decision tree structures within the Random Forest.
 
 
-### (Optional) Gradient Boosting
+#### Gradient Boosting (Optional)
 
 
 Instead of training trees independently, boosting builds them sequentially. Each new tree focuses on correcting the errors made by the previous trees, allowing the ensemble to gradually improve its predictive performance.
-Gradient Boosting is a specific boosting technique in which each new tree is trained to reduce the errors made by the existing ensemble by minimizing a loss function.
+**Gradient Boosting** is a specific boosting technique in which each new tree is trained to reduce the errors made by the existing ensemble by minimizing a loss function.
 The following code example uses `GradientBoostingClassifier` to classify penguin species.
 The hyperparameter `learning_rate` controls the magnitude of each update, determining how much each newly added decision tree contributes to the ensemble model.
 
@@ -751,44 +863,38 @@ The hyperparameter `learning_rate` controls the magnitude of each update, determ
 ```python
 from sklearn.ensemble import GradientBoostingClassifier
 
-gb_model = GradientBoostingClassifier(n_estimators=100, learning_rate=0.1, max_depth=3, random_state=123)
-gb_model.fit(X_train_scaled, y_train)
-
-y_pred_gb = gb_model.predict(X_test_scaled)
-
-score_gb = accuracy_score(y_test, y_pred_gb)
-print("Accuracy for Gradient Boosting:", score_gb)
-print("\nClassification Report:\n", classification_report(y_test, y_pred_gb))
-
-cm_gb = confusion_matrix(y_test, y_pred_gb)
-plot_confusion_matrix(cm_gb, "Confusion Matrix using Gradient Boosting algorithm", "gradient-boosting-confusion-matrix.png")
+gb_model = GradientBoostingClassifier(n_estimators=100, 
+	learning_rate=0.1, max_depth=5, random_state=123)
+gb_model.fit(X_train_scaled, y_train.values.ravel())
+gb_y_pred = gb_model.predict(X_test_scaled)
+gb_score = accuracy_score(y_test, gb_y_pred)
 ```
 
 
-::::{callout} Summary of tree-based methods
+::::{callout} Summary of tree-based classification methods
 :class: dropdown
 
-:::{figure} ../images/classification/decision-tree-evolution.png
+:::{figure} ../images/classification/evolution-tree-methods.png
 :align: center
-:width: 90%
+:width: 80%
 :::
 
 The progression from a single Decision Tree to Random Forest and then to Gradient Boosting shows how tree-based methods have developed in modern ML.
-- Decision Trees use a sequence of decisions based on input features to make predictions.
-- Bagging (Bootstrap Aggregating) trains multiple decision trees independently on different random samples of training data and combines their predictions to improve stability and reduce variance.
-- Random Forest extends bagging by training each tree on a bootstrap sample of data and a random subset of features, introducing greater diversity among the trees.
-- Boosting builds decision trees sequentially, with each new tree attempting to correct the errors made by the previous trees.
-- Gradient Boosting uses the gradient of a loss function to guide each new tree in improving the predictions of the existing ensemble.
-- XGBoost is an optimized implementation of Gradient Boosting that incorporates regularization and computational improvements to achieve efficient and accurate predictions.
+- **Decision Trees** use a sequence of decisions based on input features to make predictions.
+- **Bagging** (**Bootstrap Aggregating**) trains multiple decision trees independently on different random samples of training data and combines their predictions to improve stability and reduce variance.
+- **Random Forest** extends bagging by training each tree on a bootstrap sample of data and a random subset of features, introducing greater diversity among the trees.
+- **Boosting** builds decision trees sequentially, with each new tree attempting to correct the errors made by the previous trees.
+- **Gradient Boosting** uses the gradient of a loss function to guide each new tree in improving the predictions of the existing ensemble.
+- **XGBoost** is an optimized implementation of Gradient Boosting that incorporates regularization and computational improvements to achieve efficient and accurate predictions.
 
 Random Forest is a good starting point for building a baseline model, while Gradient Boosting can often achieve excellent results on structured data, such as ecological measurements, especially when key hyperparameters, such as the learning rate and tree depth, are carefully tuned.
 ::::
 
 
-## Neural Network Models
+## 6. Neural Network-Based Classification Methods
 
 
-### The perceptron model
+### 6.1 The perceptron model
 
 
 The perceptron model was introduced by Frank Rosenblatt as a simplified computational model inspired by the way biological neurons process information in human brain. 
@@ -811,9 +917,10 @@ y = f(\sum_i (w_ix_i + b))\,.
 :align: center
 :width: 80%
 :::
+<div style="margin-bottom: 2em;"></div>
 
 
-### The activation function
+### 6.2 The activation function
 
 
 An **activation function** is a mathematical function that transforms the weighted sum of a perceptron's inputs into its output.
@@ -828,9 +935,10 @@ Below are some commonly used activation functions in neural networks models. Eac
 :align: center
 :width: 80%
 :::
+<div style="margin-bottom: 2em;"></div>
 
 
-### The multilayer perceptron (MLP) model
+### 6.3 The multilayer perceptron (MLP) model
 
 
 The perceptron model is relatively simple and can only solve basic problems. A natural way to overcome this limitation is to combine multiple perceptrons into several layers, forming a neural network known as a **Multilayer Perceptron** (**MLP**).
@@ -848,36 +956,24 @@ The image below illustrates a three-layer perceptron network with 3, 4, and 2 ne
 :align: center
 :width: 80%
 :::
+<div style="margin-bottom: 2em;"></div>
 
 
 In the penguin classification task, we implement a three-layer perceptron using scikit-learn’s `MLPClassifier`, available in the `sklearn.neural_network` module.
 
 
-
-
-
-
-### Multi-Layer Perceptron
-
-
-A single neuron (perceptron) can learn simple patterns but is limited in modeling complex relationships. By combining multiple neurons into layers and connecting them into a network, we create a powerful computational framework capable of approximating highly non-linear functions. In a Multilayer Perceptron (MLP), neurons are organized into an input layer, one or more hidden layers, and an output layer.
-
-
-In the penguin classification task, we build a three-layer perceptron using scikit-learn’s `MLPClassifier` from `sklearn.neural_network`.
-
 ```python
 from sklearn.neural_network import MLPClassifier
 
-# solver='adam', alpha=0, batch_size=8, learning_rate='constant',
-# learning_rate_init=0.001, n_iter_no_change=10
-mlp_model = MLPClassifier(hidden_layer_sizes=(16,), activation='relu',
-	max_iter=1000, random_state=123)
+mlp_model = MLPClassifier(hidden_layer_sizes=(16,),
+	activation='relu', max_iter=1000, random_state=123)
+
 mlp_model.fit(X_train_scaled, y_train.values.ravel())
 ```
 
 
 The model is configured with:
-- An input layer matching the number of features (6 per penguin) in training dataset.
+- An input layer matching the number of features (4 per penguin) in training dataset.
 - A hidden layer with, for example, 16 neurons to capture non-linear relationships.
 - An output layer with three neurons, one for each penguin class.
 
@@ -889,7 +985,14 @@ The MLP is configured with the following hyperparameters:
 
 :::{callout} Additional MLP hyperparameters
 :class: dropdown
-- `solver='adam'`` specifies the optimization algorithm used to update model's weights during training.
+
+```python
+mlp_model = MLPClassifier(hidden_layer_sizes=(16,), activation='relu',
+	max_iter=1000, solver='adam', alpha=0, batch_size=8,
+	learning_rate='constant', learning_rate_init=0.001,
+	n_iter_no_change=10, random_state=123)
+```
+- `solver='adam'` specifies the optimization algorithm used to update model's weights during training.
 - `alpha` controls the strength of L2 regularization, which penalizes large weights. Setting it to 0 disables regularization, potentially increasing the risk of overfitting, particularly with small or noisy datasets.
 - `batch_size` determines the number of training samples processed in each mini-batch. Smaller batches result in more frequent weight updates but may introduce greater variability and increase training time.
 - `learning_rate` specifies the learning rate schedule. Setting it to `constant` keeps the learning rate fixed throughout training, while options such as invscaling and adaptive allow it to change during training.
@@ -902,30 +1005,32 @@ After training the MLP model, we evaluate its performance on the testing set usi
 
 
 ```python
-y_pred_mlp = mlp_model.predict(X_test_scaled)
+mlp_y_pred = mlp_model.predict(X_test_scaled)
+mlp_score = accuracy_score(y_test, mlp_y_pred)
+print("Accuracy for Multi-Layer Perceptron:", mlp_score)
+print("\nClassification Report:\n", classification_report(y_test, mlp_y_pred))
 
-score_mlp = accuracy_score(y_test, y_pred_mlp)
-print("Accuracy for Neural Network:", score_mlp)
-print("\nClassification Report:\n", classification_report(y_test, y_pred_mlp))
-
-cm_mlp = confusion_matrix(y_test, y_pred_mlp)
-plot_confusion_matrix(cm_mlp, "Confusion Matrix using Multi-Layer Perceptron algorithm", "confusion-matrix-mlp.png")
+# compute and visualize confusion matrix
+mlp_cm = confusion_matrix(y_test, mlp_y_pred)
+plot_confusion_matrix(mlp_cm, "Confusion Matrix for Multi-Layer Perceptron")
 ```
 
 
 :::{figure} ../images/classification/mlp-confusion-matrix.png
 :align: center
-:width: 75%
+:width: 60%
 :::
 
 
-:::{warning}
-
-==plot decision boundaries==
+:::{figure} ../images/classification/mlp-decision-boundary.png
+:align: center
+:width: 100%
 :::
+<div style="margin-bottom: 2em;"></div>
 
 
-### (Optional) From MLPs to deep neural networks
+
+### 6.4 From MLPs to deep neural networks
 
 An MLP is a foundational neural network architecture consisting of an input layer, one or more hidden layers, and an output layer. MLPs are effective at learning complex patterns and non-linear relationships, particularly in tabular data. However, traditional shallow MLP architectures, typically with one or two hidden layers, may struggle to efficiently capture the complex structures and hierarchical features present in high-dimensional or unstructured data, such as raw images, audio, and text.
 
@@ -949,95 +1054,85 @@ These specialized DNN architectures illustrate how adapting network designs to t
 :::
 
 
-### Keras
+#### Keras
 
 
 Here, we use the Keras API to build a small DNN and apply it to the penguin classification task.
-In this example, we first encode the target variable, species, using Pandas' `pd.get_dummies()` function. We then split the dataset into training and testing sets and standardize the feature values to ensure consistent scaling during model training.
 
 
-```python
-from tensorflow import keras
-
-X = penguins_classification.drop(['species','island', 'sex'], axis=1)
-y = penguins_classification['species'].astype('int')
-y = pd.get_dummies(penguins_classification['species']).astype(np.int8)
-y.columns = ['Adelie', 'Chinstrap', 'Gentoo']
-
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=123)
-print(f"Number of examples for training is {len(X_train)} and test is {len(X_test)}")
-
-scaler = StandardScaler()
-X_train_scaled = scaler.fit_transform(X_train)
-X_test_scaled = scaler.transform(X_test)
-```
-
-
-When building a DNN with Keras, there are two common ways to define a model using the Sequential API: adding layers step by step or specifying all layers directly within the `Sequential()` constructor. Here, we adopt the first approach, while the second approach is demonstrated in the Jupyter notebook to construct the same DNN.
+When building a DNN with Keras, there are two common ways to define a model using the Sequential API: adding layers step by step or specifying all layers directly within the `Sequential()` constructor. Here, we adopt the first approach, while the second approach is demonstrated in the [Python script](../code-examples/05-ML-Classification.py) to construct the same DNN.
 - We start by creating an empty model using `keras.Sequential()`, which initializes a linear container for stacking neural network layers.
 - Next, we define each layer separately using the `Dense` class, specifying the number of neurons and the activation function for each layer.
 - Finally, we add the defined layers to the sequential model using the `.add()` method, resulting in a trainable neural network.
 
 
 ```python
-from tensorflow.keras.layers import Dense, Dropout
+from tensorflow.keras.models import Sequential, Model
+from tensorflow.keras.layers import Input, Dense, Dropout
 
-dnn_model = Sequential()
+# input layer
+input_layer = Input(shape=(X_train_scaled.shape[1],))  # four input features
 
-input_layer = keras.Input(shape=(X_train_scaled.shape[1],)) # 4 input features
-
+# hidden layer 1
 hidden_layer1 = Dense(32, activation="relu")(input_layer)
 hidden_layer1 = Dropout(0.2)(hidden_layer1)
 
+# hidden layer 2
 hidden_layer2 = Dense(16, activation="relu")(hidden_layer1)
-#hidden_layer2 = Dropout(0.0)(hidden_layer2)
-
+# hidden layer 3
 hidden_layer3 = Dense(8, activation="relu")(hidden_layer2)
 
-output_layer = Dense(3, activation="softmax")(hidden_layer3) # 3 classes
+# output layer
+output_layer = Dense(3, activation="softmax")(hidden_layer3)  # three output classes
 
-dnn_model = keras.Model(inputs=input_layer, outputs=output_layer)
+# construct model
+keras_model = Model(inputs=input_layer, outputs=output_layer)
+
+# display model architecture
+keras_model.summary()
 ```
 
 
 ::::{callout} Dropout regularization
 :class: dropdown
 
-The `keras.layers.Dropout()` is a regularization technique in Keras used to reduce overfitting by randomly setting a fraction of input units to zero during training. For example, `Dropout(0.2)` means that 20% of the input units are randomly dropped during each training step, while the remaining units are retained.
+The `Dropout()` is a regularization technique in Keras used to reduce overfitting by randomly setting a fraction of input units to zero during training. For example, `Dropout(0.2)` means that 20% of the input units are randomly dropped during each training step, while the remaining units are retained.
 
-:::{figure} ../images/classification/dnn-dropout.png
+:::{figure} ../images/classification/keras-model-dropout.png
 :align: center
 :width: 80%
 :::
 ::::
 
 
-We can use `dnn_model.summary()` to print a concise summary of the DNN architecture. It shows the model's layers, their output shapes, and the number of trainable parameters, making it easier to understand and debug the network.
+We can use `keras_model.summary()` to print a concise summary of the DNN architecture. It shows the model's layers, their output shapes, and the number of trainable parameters, making it easier to understand and debug the network.
 
 
-:::{figure} ../images/classification/dnn-summary.png
+:::{figure} ../images/classification/keras-model-summary.png
 :align: center
 :width: 80%
 :::
+<div style="margin-bottom: 2em;"></div>
 
 
-##### dddd
-
-
-Now that we have designed a DNN that should be capable of classifying penguin species, we need to specify two key components before training: (1) a loss function to measure prediction errors and (2) an optimizer to update the model's weights during training.
+Now that we have constructed a DNN that should be capable of classifying penguin species, we need to specify two key components before training: (1) a loss function to measure prediction errors and (2) an optimizer to update the model's weights during training.
 - **Loss function**: For multi-class classification, we use **categorical cross-entropy**, which measures the difference between the predicted class probabilities and the true labels.
-	- In Keras, this is implemented using the `keras.losses.CategoricalCrossentropy` class. It works naturally with the `softmax` activation function used in the output layer. For a full list of available loss functions, see the [Keras documentation](https://www.tensorflow.org/api_docs/python/tf/keras/losses>).
+	- In Keras, this is implemented with `loss='sparse_categorical_crossentropy'`. It works naturally with the `softmax` activation function used in the output layer. For a full list of available loss functions, see the [Keras documentation](https://www.tensorflow.org/api_docs/python/tf/keras/losses>).
 - **Optimizer** determins how the model's weights are updated to minimize the loss during training.
 	- Keras provides several optimization algorithms, and here we use the widely adopted `Adam` (**Adaptive Moment Estimation**) optimizer with its default settings.
 
 
-We use `model.compile()` to configure the model with the selected loss function and optimizer before starting the training process.
+We use `.compile()` method to configure the model with the selected loss function and optimizer before starting the training process.
 
 
 ```python
+# compile keras model with optimizer and loss function
 from keras.optimizers import Adam
-
-dnn_model.compile(optimizer='adam', loss=keras.losses.CategoricalCrossentropy())
+keras_model.compile(
+    optimizer=Adam(),
+    loss='sparse_categorical_crossentropy',
+    metrics=['accuracy'], run_eagerly=True
+)
 ```
 
 
@@ -1045,7 +1140,8 @@ Now we are ready to train the DNN model. In this example, we vary only the numbe
 
 
 ```python
-history = dnn_model.fit(X_train_scaled, y_train, batch_size=16, epochs=100, verbose=1)
+history = keras_model.fit(X_train_scaled, y_train.values.ravel(),
+	batch_size=16, epochs=100, verbose=1)
 ```
 
 
@@ -1064,15 +1160,20 @@ Therefore, **a step corresponds to processing one batch and updating the model's
 
 The `.fit()` method returns a `history` object, which contains a history attribute that stores the training loss and other metrics recorded at each epoch. Plotting the training loss provides valuable insights into how the model learns over time. For example, we can use Seaborn to visualize the training loss across epochs:
 
+
 ```python
-sns.lineplot(x=history.epoch, y=history.history['loss'],
-             color="tab:orange", label="Training Loss")
+plt.figure(figsize=(6, 4.5))
+sns.lineplot(x=history.epoch, y=history.history['loss'], c="tab:orange", 
+	alpha=0.75, label='Training Loss')
+plt.xlabel("Epoch")
+plt.ylabel("Training Loss")
+plt.tight_layout()
 ```
 
 
-:::{figure} ./images/dnn-loss.png
+:::{figure} ../images/classification/keras-loss-vs-epochs.png
 :align: center
-:width: 80%
+:width: 60%
 ::: 
 
 
@@ -1080,33 +1181,142 @@ Finally, we evaluate the model's performance on the testing set by calculating i
 
 
 ```python
-# predict class probabilities
-y_pred_dnn_probs = dnn_model.predict(X_test_scaled)
+# predict class probabilities for test data
+keras_y_pred_probs = keras_model.predict(X_test_scaled)
+# convert predicted probabilities into class labels
+keras_y_pred = np.argmax(keras_y_pred_probs, axis=1)
+# retrieve true class labels
+y_true = y_test.values.ravel()
 
-# convert probabilities to class labels
-y_pred_dnn = np.argmax(y_pred_dnn_probs, axis=1)
-y_true = np.argmax(y_test, axis=1)
+# evaluate model's predictive performance
+keras_score = accuracy_score(y_true, keras_y_pred)
+print("Accuracy for Neutron Network (Keras):", keras_score)
+print("\nClassification Report:\n", classification_report(y_true, keras_y_pred))
 
-score_dnn = accuracy_score(y_true, y_pred_dnn)
-print("Accuracy for Deep Neutron Network:", score_dnn)
-print("\nClassification Report:\n", classification_report(y_true, y_pred_dnn))
-
-cm_dnn = confusion_matrix(y_true, y_pred_dnn)
-plot_confusion_matrix(cm_dnn, "Confusion Matrix using DNN algorithm", "5-confusion-matrix-dnn.png")
+# compute and visualize confusion matrix
+keras_cm = confusion_matrix(y_true, keras_y_pred)
+plot_confusion_matrix(keras_cm, "Confusion Matrix for Neural Network (Keras)")
 ```
 
 
-:::{figure} ../images/classification/dnn-confusion-matrix.png
+:::{figure} ../images/classification/keras-confusion-matrix.png
 :align: center
-:width: 75%
+:width: 60%
 :::
 
 
+:::{figure} ../images/classification/keras-decision-boundary.png
+:align: center
+:width: 100%
+:::
+<div style="margin-bottom: 2em;"></div>
 
-##### (Optional) Pytorch
+
+#### Pytorch (Optional)
 
 
-## Comparison of Model Performance
+In addition to TensorFlow/Keras, we can also use PyTorch to construct and train a DNN model. Once the model has been trained on the training dataset, it can be used to perform predictive analysis on unseen data, allowing us to evaluate its ability to generalise to new observations.
+
+
+It should be noted that, before training a DNN model using PyTorch, an additional preprocessing step is required to convert the datasets into PyTorch tensors, as PyTorch models require tensor inputs to perform computations and learn model parameters.
+In the code snippet, the input features are converted to float32 tensors, while the target labels are converted to long (integer) tensors. This ensures that the data has the appropriate format and data types for training and evaluating the PyTorch model.
+
+
+```python
+# convert dataset to PyTorch tensors
+X_train_tensor = torch.tensor(X_train_scaled, dtype=torch.float32)
+X_test_tensor  = torch.tensor(X_test_scaled,  dtype=torch.float32)
+y_train_tensor = torch.tensor(y_train.values.ravel(), dtype=torch.long)
+y_test_tensor  = torch.tensor(y_test.values.ravel(),  dtype=torch.long)
+```
+
+
+The PyTorch model is constructed by defining a custom class, here it is `PyTorchNN`, that inherits from `nn.Module`. The network consists of four fully connected layers with 32, 16, 8, and 3 neurons, respectively, with ReLU activation functions applied after the first three layers.
+The `forward()` method defines how input data passes through the network to generate predictions.
+Finally, the model is initialised using the number of input features and target classes.
+
+
+```python
+class PyTorchNN(nn.Module):
+    def __init__(self, input_dim=4, num_classes=3):
+        super(PyTorchNN, self).__init__()
+        self.network = nn.Sequential(
+            nn.Linear(input_dim, 32), nn.ReLU(),
+            nn.Linear(32, 16), nn.ReLU(),
+            nn.Linear(16, 8), nn.ReLU(),
+            nn.Linear(8, num_classes)
+        )
+    def forward(self, x):
+        return self.network(x)
+
+# initialise a pytorch model
+pytorch_model = PyTorchNN(
+    input_dim=X_train_scaled.shape[1],
+    num_classes=3
+)
+```
+
+
+Similar to Keras, we need to specify a loss function and an optimizer before training the PyTorch model. Here, we use cross-entropy loss (`CrossEntropyLoss`) to measure the prediction error and the `Adam` optimizer to update the model parameters, with a learning rate (`lr`) of 0.001.
+
+
+```python
+# loss function and optimiser
+
+criterion = nn.CrossEntropyLoss()
+optimizer = optim.Adam(pytorch_model.parameters(), lr=0.001)
+```
+
+
+The model is trained over 100 epochs, with each epoch involving forward propagation to generate predictions, calculation of the loss using the specified loss function, and backpropagation to compute gradients. The optimizer then updates the model parameters to minimise the loss. The training loss is printed every five epochs to monitor the model's learning progress.
+
+
+```python
+# training pytorch model
+epochs = 100
+pytorch_model.train()
+for epoch in range(epochs):
+    # perform forward propagation
+    outputs = pytorch_model(X_train_tensor)
+    # calculate loss
+    loss = criterion(outputs, y_train_tensor)
+    # perform backpropagation
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+
+    if (epoch + 1) % 5 == 0:
+        print(
+            f"Epoch [{epoch+1}/{epochs}], "
+            f"Loss: {loss.item():.4f}"
+        )
+```
+
+
+The model is evaluated using the unseen test dataset by switching to evaluation mode (`eval()`) and disabling gradient computation with `torch.no_grad()`. The model generates predictions, and the predicted classes are obtained by selecting the output with the highest score. Finally, the model's performance is assessed using accuracy and a classification report.
+
+
+```python
+# evaluation mode's predictive performance
+pytorch_model.eval()
+with torch.no_grad():
+    outputs = pytorch_model(X_test_tensor)
+    # get predicted class
+    _, predicted = torch.max(outputs, 1)
+    pytorch_y_pred = predicted.numpy()
+y_true = y_test.values.ravel()
+
+pytorch_score = accuracy_score(y_true, pytorch_y_pred)
+print("\nAccuracy for Neural Network (PyTorch):", pytorch_score)
+print("\nClassification Report:\n", classification_report(y_true, pytorch_y_pred))
+```
+
+
+Run the code in [Jupyter Notebook](../jupyter-notebooks/05-ML-Classification.ipynb) and [Python script](../code-examples/05-ML-Classification.py) to explore the results in more details.
+
+
+
+## 7. Comparison of Model Performance
 
 
 To evaluate and compare the effectiveness of different ML approaches in classifying penguin species, we examine their accuracy scores and confusion matrices. The models explored in the previous sections cover several major categories of ML algorithms:
@@ -1114,38 +1324,32 @@ To evaluate and compare the effectiveness of different ML approaches in classify
 - Probability-based: Logistic Regression and Naive Bayes.
 - Hyperplane-based: Support Vector Machine (SVM).
 - Tree-based: Decision Tree, Random Forest, and Gradient Boosting.
-- Network-based: Multi-Layer Perceptron (MLP) and Deep Neural Networks (DNN).
+- Neural Network-based: Multi-Layer Perceptron (MLP) and Deep Neural Networks (DNN).
 
 
 To ensure a fair comparison, all models were trained using the same training set and evaluated on the same testing set, with consistent preprocessing applied across all methods.
 
 
 Performance under the current experimental settings:
-- MLP achieved the highest accuracy among the evaluated models, suggesting that it effectively captures patterns and relationships in the Penguins dataset.
-- Naive Bayes achieved slightly lower accuracy than MLP.
-	- One possible explanation is its conditional independence assumption, which may not fully reflect the relationships among features in the dataset.
+- SVM and DNN (Keras) achieved the highest accuracy among the evaluated models, suggesting that it effectively captures patterns and relationships in the Penguins dataset.
+- Decision Tree (and Naive Bayes) achieved slightly lower accuracy.
 - The remaining models also demonstrated classification capabilities, with differences in accuracy and misclassification patterns reflected in their respective confusion matrices.
 
 
-:::{figure} ../images/classification/model-performance.png
+:::{figure} ../images/classification/model-accuracy-score.png
 :align: center
 :width: 80%
 :::
 
 
-The confusion matrices provide further insights into class-level prediction performance:
-- MLP demonstrated well-balanced classification performance across all three penguin species, with relatively few misclassifications.
-- Naive Bayes, in contrast, showed greater difficulty distinguishing between Adelie and Chinstrap penguins, potentially due to overlapping feature distributions between the two species.
-- The other models also achieved generally good classification performance, with most misclassifications occurring between Adelie and Chinstrap penguins.
-
-
-:::{figure} ../images/classification/model-confusion-matrices.png
+:::{figure} ../images/classification/model-confusion-matrix.png
 :align: center
 :width: 100%
 :::
 
 
 :::{seealso}
+- [ML for Scientific Data: From Classical ML to Deep Learning](https://training.naiss.se/course_adverts/2026/ML_scientific_data_December_2026/)
 - [Introduction to Deep Learning](https://enccs.github.io/deep-learning-intro/)
 :::
 

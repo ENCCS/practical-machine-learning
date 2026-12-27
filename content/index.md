@@ -21,7 +21,7 @@ By the end of the course, the participants will understand how the ML models are
 :caption: Software setup
 :maxdepth: 1
 
-00-software-setup
+episodes/00-software-setup
 :::
 
 
@@ -34,7 +34,7 @@ episodes/01-intro-to-ML
 episodes/02-fundamentals-of-ML
 03-scientific-data-for-ML
 04-data-preparation-for-ML
-episodes/05-supervised-ML-classification
+episodes/05-ML-Classification
 06-supervised-ML-regression
 07-unsupervised-ML-clustering
 08-unsupervised-ML-dimensionality-reduction
