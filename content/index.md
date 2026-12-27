@@ -21,7 +21,7 @@ By the end of the course, the participants will understand how the ML models are
 :caption: Software setup
 :maxdepth: 1
 
-00-software-setup
+episodes/00-software-setup
 :::
 
 
